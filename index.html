@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ओल्ड मीटर स्कैनर Pro (DISCOM Sorter v5.2)</title>
+  <title>ओल्ड मीटर स्कैनर Pro (DISCOM Sorter v5.3)</title>
   <style>
     /* ============================================================
        100% SELF-CONTAINED MODERN MOBILE-FIRST CSS (NO CDN REQUIRED)
@@ -792,7 +792,7 @@
         <div class="brand">
           <div class="brand-icon">⚡</div>
           <div>
-            <h1 class="brand-title">ओल्ड मीटर स्कैनर Pro <span class="version-tag">v5.2</span></h1>
+            <h1 class="brand-title">ओल्ड मीटर स्कैनर Pro <span class="version-tag">v5.3</span></h1>
           </div>
         </div>
         <div class="header-actions">
@@ -1024,8 +1024,8 @@
         गंदे, स्क्रैच व गहरे नीले मीटरों को 1 सेकंड में सटीक पढ़ने के लिए Google AI Studio (<strong>aistudio.google.com</strong>) की फ्री Gemini API Key पेस्ट करें।
       </p>
       <div class="form-group">
-        <label for="geminiKeyInput">Gemini API Key (AIzaSy...)</label>
-        <input id="geminiKeyInput" class="text-input" type="password" placeholder="AIzaSy..." />
+        <label for="geminiKeyInput">Gemini API Key (AQ.Ab8... या AIzaSy...)</label>
+        <input id="geminiKeyInput" class="text-input" type="password" placeholder="AQ.Ab8... या AIzaSy..." />
       </div>
       <div id="aiTestMsg" style="font-size: 12px; font-weight: 700; margin-bottom: 10px;"></div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -1151,6 +1151,7 @@
       const DB_NAME = 'DiscomOldMeterSorter_v52';
       const STORE_NAME = 'datasets';
       const PAGE_SIZE = 100;
+      const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
       const NOISE_NUMBERS = new Set(['13779', '6400', '3200', '240', '530', '50', '2055', '2317', '1472', '2151', '100', '200']);
 
       const state = {
@@ -1172,7 +1173,8 @@
         nameCol: '__NONE__',
         remarkCol: '__NONE__',
         voiceOn: localStorage.getItem('oms_voice') !== '0',
-        geminiKey: localStorage.getItem('oms_gemini_key') || '',
+        geminiKey: (localStorage.getItem('oms_gemini_key') || '').trim(),
+        geminiModel: localStorage.getItem('oms_gemini_model') || 'gemini-flash-latest',
         camMode: 'handsfree', // 'handsfree' | 'focus'
         searchMode: 'both',   // 'both' | 'meter' | 'account'
         listFilter: 'all',    // 'all' | 'done' | 'pending' | 'extra'
@@ -1888,9 +1890,83 @@
         return canvas;
       }
 
+      async function fetchGeminiAPI(apiKey, payload, preferredModel) {
+        const cleanKey = String(apiKey || '').trim();
+        if (!cleanKey) {
+          return { ok: false, status: 0, message: 'API Key खाली है' };
+        }
+
+        const modelsToTry = [];
+        if (preferredModel && GEMINI_MODELS.includes(preferredModel)) {
+          modelsToTry.push(preferredModel);
+        }
+        for (const m of GEMINI_MODELS) {
+          if (!modelsToTry.includes(m)) modelsToTry.push(m);
+        }
+
+        let lastStatus = 0;
+        let lastError = 'कनेक्शन नहीं हो सका';
+
+        for (const model of modelsToTry) {
+          const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+          // Attempt 1: Header-based auth (recommended for new AQ. & AIzaSy keys)
+          try {
+            const res = await fetch(baseUrl, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': cleanKey
+              },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+              const json = await res.json();
+              state.geminiModel = model;
+              localStorage.setItem('oms_gemini_model', model);
+              return { ok: true, model, json };
+            }
+            lastStatus = res.status;
+            try {
+              const errJson = await res.json();
+              lastError = errJson?.error?.message || `HTTP ${res.status}`;
+            } catch (e) {
+              lastError = `HTTP ${res.status}`;
+            }
+          } catch (e) {
+            lastError = e.message || 'नेटवर्क / CORS त्रुटि';
+          }
+
+          // Attempt 2: Query parameter fallback if header attempt failed
+          try {
+            const res2 = await fetch(`${baseUrl}?key=${encodeURIComponent(cleanKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (res2.ok) {
+              const json2 = await res2.json();
+              state.geminiModel = model;
+              localStorage.setItem('oms_gemini_model', model);
+              return { ok: true, model, json: json2 };
+            }
+            lastStatus = res2.status;
+            try {
+              const errJson2 = await res2.json();
+              lastError = errJson2?.error?.message || `HTTP ${res2.status}`;
+            } catch (e) {
+              lastError = `HTTP ${res2.status}`;
+            }
+          } catch (e2) {
+            lastError = e2.message || 'नेटवर्क त्रुटि';
+          }
+        }
+
+        return { ok: false, status: lastStatus, message: lastError };
+      }
+
       async function callGeminiVision(dataUrl) {
         const base64 = dataUrl.split(',')[1];
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
         const body = {
           contents: [{
             parts: [
@@ -1899,10 +1975,9 @@
             ]
           }]
         };
-        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        if (!res.ok) throw new Error('Gemini HTTP ' + res.status);
-        const json = await res.json();
-        return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const result = await fetchGeminiAPI(state.geminiKey, body, state.geminiModel);
+        if (!result.ok) throw new Error(`Gemini Error (${result.status}): ${result.message}`);
+        return result.json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
       }
 
       async function scanSourceElement(sourceEl, isAutoBg) {
@@ -2505,24 +2580,24 @@
 
       $('btnTestAi').addEventListener('click', async () => {
         const key = $('geminiKeyInput').value.trim();
-        if (!key) { $('aiTestMsg').textContent = '⚠️ पहले API Key पेस्ट करें'; return; }
-        $('aiTestMsg').textContent = '⏳ Gemini 2.5 Flash टेस्ट हो रहा है...';
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
-          });
-          if (res.ok) {
-            $('aiTestMsg').style.color = '#059669';
-            $('aiTestMsg').textContent = '✅ API Key बिल्कुल सही काम कर रही है!';
-          } else {
-            $('aiTestMsg').style.color = '#dc2626';
-            $('aiTestMsg').textContent = `❌ गलत Key या एरर (HTTP ${res.status})`;
-          }
-        } catch (e) {
+        if (!key) {
+          $('aiTestMsg').style.color = '#d97706';
+          $('aiTestMsg').textContent = '⚠️ पहले API Key पेस्ट करें';
+          return;
+        }
+        $('aiTestMsg').style.color = '#2563eb';
+        $('aiTestMsg').textContent = '⏳ Gemini AI मॉडल टेस्ट हो रहा है...';
+        const result = await fetchGeminiAPI(key, {
+          contents: [{ parts: [{ text: 'Reply OK' }] }]
+        }, state.geminiModel);
+
+        if (result.ok) {
+          $('aiTestMsg').style.color = '#059669';
+          $('aiTestMsg').textContent = `✅ AI कनेक्ट हो गया (${result.model})`;
+        } else {
           $('aiTestMsg').style.color = '#dc2626';
-          $('aiTestMsg').textContent = '❌ नेटवर्क एरर — इंटरनेट चेक करें';
+          const statusTxt = result.status ? `HTTP ${result.status}` : 'नेटवर्क एरर';
+          $('aiTestMsg').textContent = `❌ कनेक्शन विफल (${statusTxt}): ${result.message}`;
         }
       });
 
@@ -2531,12 +2606,14 @@
         localStorage.setItem('oms_gemini_key', state.geminiKey);
         $('aiModal').classList.add('hidden');
         updateEngineUI();
-        showToast(state.geminiKey ? '✅ Gemini AI चालू हो गया!' : 'AI Key हटाई गई');
+        showToast(state.geminiKey ? `✅ Gemini AI चालू हो गया (${state.geminiModel})!` : 'AI Key हटाई गई');
       });
 
       $('btnClearAi').addEventListener('click', () => {
         state.geminiKey = '';
+        state.geminiModel = 'gemini-flash-latest';
         localStorage.removeItem('oms_gemini_key');
+        localStorage.removeItem('oms_gemini_model');
         $('geminiKeyInput').value = '';
         $('aiModal').classList.add('hidden');
         updateEngineUI();
