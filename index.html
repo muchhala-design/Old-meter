@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ओल्ड मीटर स्कैनर Pro (DISCOM Sorter v5.3)</title>
+  <title>ओल्ड मीटर स्कैनर Pro (DISCOM Sorter v5.4)</title>
   <style>
     /* ============================================================
        100% SELF-CONTAINED MODERN MOBILE-FIRST CSS (NO CDN REQUIRED)
@@ -792,7 +792,7 @@
         <div class="brand">
           <div class="brand-icon">⚡</div>
           <div>
-            <h1 class="brand-title">ओल्ड मीटर स्कैनर Pro <span class="version-tag">v5.3</span></h1>
+            <h1 class="brand-title">ओल्ड मीटर स्कैनर Pro <span class="version-tag">v5.4</span></h1>
           </div>
         </div>
         <div class="header-actions">
@@ -1151,7 +1151,7 @@
       const DB_NAME = 'DiscomOldMeterSorter_v52';
       const STORE_NAME = 'datasets';
       const PAGE_SIZE = 100;
-      const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+      const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.0-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
       const NOISE_NUMBERS = new Set(['13779', '6400', '3200', '240', '530', '50', '2055', '2317', '1472', '2151', '100', '200']);
 
       const state = {
@@ -1174,7 +1174,7 @@
         remarkCol: '__NONE__',
         voiceOn: localStorage.getItem('oms_voice') !== '0',
         geminiKey: (localStorage.getItem('oms_gemini_key') || '').trim(),
-        geminiModel: localStorage.getItem('oms_gemini_model') || 'gemini-flash-latest',
+        geminiModel: (localStorage.getItem('oms_gemini_model') || 'gemini-3.8-flash').replace('gemini-2.0-flash', 'gemini-3.8-flash'),
         camMode: 'handsfree', // 'handsfree' | 'focus'
         searchMode: 'both',   // 'both' | 'meter' | 'account'
         listFilter: 'all',    // 'all' | 'done' | 'pending' | 'extra'
@@ -1890,16 +1890,61 @@
         return canvas;
       }
 
-      async function fetchGeminiAPI(apiKey, payload, preferredModel) {
+      async function discoverGeminiModels(cleanKey) {
+        const listUrl = 'https://generativelanguage.googleapis.com/v1beta/models';
+        let data = null;
+
+        // Attempt 1: Header-based auth
+        try {
+          const res = await fetch(listUrl, {
+            method: 'GET',
+            headers: { 'x-goog-api-key': cleanKey }
+          });
+          if (res.ok) data = await res.json();
+        } catch (e) {}
+
+        // Attempt 2: Query param fallback
+        if (!data) {
+          try {
+            const res2 = await fetch(`${listUrl}?key=${encodeURIComponent(cleanKey)}`, { method: 'GET' });
+            if (res2.ok) data = await res2.json();
+          } catch (e2) {}
+        }
+
+        if (!data || !Array.isArray(data.models)) return [];
+
+        const validNames = data.models
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map((m) => String(m.name || '').replace(/^models\//, ''))
+          .filter((name) => name && !name.includes('gemini-2.0-flash'));
+
+        const preferredOrder = ['gemini-3.8-flash', 'gemini-3.0-flash', 'gemini-2.5-flash', 'gemini-flash-latest'];
+        const ranked = [];
+        for (const p of preferredOrder) {
+          if (validNames.includes(p)) ranked.push(p);
+        }
+        for (const n of validNames) {
+          if (n.toLowerCase().includes('flash') && !ranked.includes(n)) ranked.push(n);
+        }
+        return ranked;
+      }
+
+      async function fetchGeminiAPI(apiKey, payload, preferredModel, forceDiscover) {
         const cleanKey = String(apiKey || '').trim();
         if (!cleanKey) {
           return { ok: false, status: 0, message: 'API Key खाली है' };
         }
 
         const modelsToTry = [];
-        if (preferredModel && GEMINI_MODELS.includes(preferredModel)) {
+        if (forceDiscover) {
+          const discovered = await discoverGeminiModels(cleanKey);
+          for (const d of discovered) {
+            if (!modelsToTry.includes(d)) modelsToTry.push(d);
+          }
+        } else if (preferredModel && !preferredModel.includes('gemini-2.0-flash')) {
           modelsToTry.push(preferredModel);
         }
+
         for (const m of GEMINI_MODELS) {
           if (!modelsToTry.includes(m)) modelsToTry.push(m);
         }
@@ -2125,11 +2170,19 @@
 
         const extra = state.unmatched.map((u, i) => ({ 'S.no': i + 1, 'Scanned Value': u.code, 'Time': u.time }));
 
+        const boxCounts = {};
+        for (const r of getScannedSorted()) {
+          const bName = `Box-${r.boxNo || 1}`;
+          boxCounts[bName] = (boxCounts[bName] || 0) + 1;
+        }
+        const boxSummary = Object.keys(boxCounts).map((b) => ({ 'Box No.': b, 'Total Meters': boxCounts[b] }));
+
         window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(scanned.length ? scanned : [{ Info: 'No scanned meters' }]), 'Scanned_Details');
         window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(pending.length ? pending : [{ Info: 'All meters done!' }]), 'Pending_Meters');
+        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(boxSummary.length ? boxSummary : [{ Info: 'No boxes yet' }]), 'Box_Summary');
         window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(extra.length ? extra : [{ Info: 'No extra meters' }]), 'Unmatched_Extra');
         window.XLSX.writeFile(wb, `Office_Report_${state.rows.length}_Meters.xlsx`);
-        showToast('✅ 3-शीट ऑफिस रिपोर्ट डाउनलोड हो गई!');
+        showToast('✅ ऑफिस रिपोर्ट (4 शीट) डाउनलोड हो गई!');
       }
 
       function shareWhatsApp() {
@@ -2586,10 +2639,10 @@
           return;
         }
         $('aiTestMsg').style.color = '#2563eb';
-        $('aiTestMsg').textContent = '⏳ Gemini AI मॉडल टेस्ट हो रहा है...';
+        $('aiTestMsg').textContent = '⏳ लाइव उपलब्ध Gemini मॉडल खोजे जा रहे हैं...';
         const result = await fetchGeminiAPI(key, {
-          contents: [{ parts: [{ text: 'Reply OK' }] }]
-        }, state.geminiModel);
+          contents: [{ parts: [{ text: 'OK' }] }]
+        }, '', true);
 
         if (result.ok) {
           $('aiTestMsg').style.color = '#059669';
@@ -2611,7 +2664,7 @@
 
       $('btnClearAi').addEventListener('click', () => {
         state.geminiKey = '';
-        state.geminiModel = 'gemini-flash-latest';
+        state.geminiModel = 'gemini-3.8-flash';
         localStorage.removeItem('oms_gemini_key');
         localStorage.removeItem('oms_gemini_model');
         $('geminiKeyInput').value = '';
