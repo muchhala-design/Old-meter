@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ओल्ड मीटर स्कैनर Pro (DISCOM Sorter v5.2)</title>
+  <style>
+    /* ============================================================
+       100% SELF-CONTAINED MODERN MOBILE-FIRST CSS (NO CDN REQUIRED)
+       ============================================================ */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-header: #0f172a;
+      --bg-dark: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      color: #ffffff;
+      padding: 10px 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.2px;
+    }
+
+    .version-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .hdr-btn:active { transform: scale(0.96); }
+    .hdr-btn.ai-on { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; }
+    .hdr-btn.voice-off { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+
+    .engine-pill {
+      margin-top: 8px;
+      width: 100%;
+      text-align: left;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .engine-pill.ready {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .engine-pill.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 48px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--emerald); color: #ffffff; }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-dark { background: var(--bg-header); color: #ffffff; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-red { background: var(--red); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--text-main); border: 1.5px solid #cbd5e1; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-gray { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    /* Upload Zone */
+    .upload-box {
+      border: 2px dashed #10b981;
+      background: #ecfdf5;
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .upload-box input { display: none; }
+
+    /* Box Tracker Bar */
+    .box-bar {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .box-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .box-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .box-select {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Camera Viewport */
+    .cam-wrap {
+      position: relative;
+      width: 100%;
+      background: #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .cam-wrap.handsfree { min-height: 290px; }
+
+    #camVideo {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cam-placeholder {
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .focus-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .focus-box {
+      width: 82%;
+      height: 70px;
+      border: 3px solid #10b981;
+      border-radius: 10px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .focus-label {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #022c22;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .cam-status-chip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .cam-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .zoom-row input[type="range"] { flex: 1; accent-color: var(--emerald); }
+
+    /* OCR Preview Box */
+    .ocr-preview {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .ocr-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #ocrThumb {
+      height: 44px;
+      max-width: 150px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #000;
+      object-fit: contain;
+    }
+
+    /* Inputs */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .text-input:focus, .select-input:focus {
+      border-color: var(--emerald);
+    }
+
+    /* Big Result Card */
+    .result-card {
+      border: 2px solid var(--emerald);
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%);
+    }
+
+    .result-card.duplicate {
+      border-color: var(--red);
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 42%);
+    }
+
+    .dup-banner {
+      background: var(--red);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .seq-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .big-seq {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--emerald);
+      line-height: 1;
+    }
+
+    .result-card.duplicate .big-seq { color: var(--red); }
+
+    .old-seq-box {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      border-radius: 8px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .meta-item strong {
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    .cond-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cond-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .cond-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 900;
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* List Table/Cards */
+    .meter-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meter-row.done {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .meter-row-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .meter-row-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .meter-row-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .meter-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Fuzzy Suggestions */
+    .fuzzy-box {
+      margin-top: 10px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .fuzzy-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* Toast Notification */
+    #toastBox {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      max-width: 92vw;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cond-row { grid-template-columns: repeat(2, 1fr); }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== 1. TOP APP HEADER & STATUS BAR ===================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <div>
+            <h1 class="brand-title">ओल्ड मीटर स्कैनर Pro <span class="version-tag">v5.2</span></h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btnOpenAi" class="hdr-btn" type="button">🤖 AI सेटिंग्स</button>
+          <button id="btnOpenCols" class="hdr-btn" type="button">⚙️ कॉलम</button>
+          <button id="btnToggleVoice" class="hdr-btn" type="button">🔊 आवाज़ ऑन</button>
+        </div>
+      </div>
+      <button id="engineStatusPill" class="engine-pill warn" type="button" title="रीट्राई या AI सेटिंग्स खोलने के लिए टैप करें">
+        <span id="engineStatusText">⚡ इंजन चेक हो रहा है...</span>
+        <span id="engineRetryHint"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== 2. UNIVERSAL EXCEL / CSV UPLOAD ===================== -->
+    <section id="uploadCard" class="card">
+      <div class="card-title">
+        <span>📂 Excel / CSV फाइल अपलोड करें</span>
+        <span id="datasetBadge" class="badge badge-gray">कोई फाइल नहीं</span>
+      </div>
+      <p class="sub-text" style="margin-bottom: 10px;">
+        कोई भी फाइल (5, 10, 16, 20, 30+ कॉलम) — 20,000+ मीटर बिना कटौती के लोड व सेव होंगे।
+      </p>
+
+      <label class="upload-box">
+        <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" />
+        <div style="font-size: 26px; margin-bottom: 4px;">📄</div>
+        <div style="font-size: 14px; font-weight: 800; color: #065f46;">यहाँ टैप करके Excel / CSV चुनें</div>
+        <div style="font-size: 11.5px; color: #047857; margin-top: 2px;">.xlsx, .xls या .csv • सभी मूल कॉलम सुरक्षित</div>
+      </label>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="btnLoadDemo" class="btn btn-dark btn-sm" style="flex: 1;" type="button">🧪 10 असली मीटर सैंपल लोड करें</button>
+        <button id="btnResetData" class="btn btn-outline btn-sm hidden" type="button">🗑️ नई फाइल / रीसेट</button>
+      </div>
+    </section>
+
+    <!-- ===================== WORKSPACE (SHOWN AFTER DATA LOAD) ===================== -->
+    <div id="workspace" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+
+      <!-- 3. BOX / CARTON TRACKER BAR -->
+      <section class="box-bar">
+        <div class="box-info">
+          <span id="boxCounterLabel">📦 Box-1 (0 / 50)</span>
+        </div>
+        <div class="box-controls">
+          <select id="selectBoxMode" class="box-select" aria-label="कार्टन लिमिट">
+            <option value="50" selected>ऑटो: 50 / कार्टन</option>
+            <option value="25">ऑटो: 25 / कार्टन</option>
+            <option value="100">ऑटो: 100 / कार्टन</option>
+            <option value="0">मैन्युअल बॉक्स</option>
+          </select>
+          <button id="btnNewBox" class="btn btn-amber btn-sm" type="button">+ नया बॉक्स</button>
+        </div>
+      </section>
+
+      <!-- 4. DUAL-MODE SCANNER CARD -->
+      <section class="card">
+        <div class="tabs">
+          <button id="tabHandsFree" class="tab-btn active" type="button">🙌 हैंड्स-फ्री (बड़ा कैमरा)</button>
+          <button id="tabFocus" class="tab-btn" type="button">🎯 फोकस मोड (स्क्रैच/नीले मीटर)</button>
+        </div>
+
+        <div id="camWrap" class="cam-wrap handsfree">
+          <video id="camVideo" autoplay playsinline muted class="hidden"></video>
+          <div id="camPlaceholder" class="cam-placeholder">
+            📷 कैमरा बंद है<br />नीचे <strong>"कैमरा चालू करें"</strong> दबाएँ या फोटो अपलोड करें
+          </div>
+          <div id="focusOverlay" class="focus-overlay hidden">
+            <div class="focus-box">
+              <div class="focus-label">सीरियल नंबर यहाँ रखें</div>
+            </div>
+          </div>
+          <div id="camStatusChip" class="cam-status-chip hidden">⚡ स्कैनर चालू</div>
+        </div>
+
+        <div class="cam-controls">
+          <button id="btnStartCam" class="btn btn-primary" type="button">📷 कैमरा चालू करें</button>
+          <button id="btnPauseCam" class="btn btn-amber hidden" type="button">⏸️ रोकें</button>
+          <button id="btnScanNow" class="btn btn-blue" type="button">📸 स्कैन करें</button>
+          <label class="btn btn-outline" style="margin: 0;">
+            🖼️ फोटो/गैलरी
+            <input id="galleryInput" type="file" accept="image/*" style="display: none;" />
+          </label>
+          <button id="btnTorch" class="btn btn-dark hidden" type="button">🔦 फ्लैश</button>
+        </div>
+
+        <div id="zoomRow" class="zoom-row hidden">
+          <span>🔍 ज़ूम: <strong id="zoomVal">1.0x</strong></span>
+          <input id="zoomSlider" type="range" min="1" max="3" step="0.1" value="1" />
+        </div>
+
+        <!-- OCR Preview & 1-Tap Edit -->
+        <div id="ocrPreviewBox" class="ocr-preview hidden">
+          <div style="font-size: 11.5px; font-weight: 800; color: #334155; margin-bottom: 6px; display: flex; justify-content: space-between;">
+            <span id="ocrPreviewTitle">🔍 पढ़ा गया नंबर (एडिट करके खोजें):</span>
+            <button id="btnCloseOcrPreview" type="button" style="border:none;background:none;cursor:pointer;font-weight:800;color:#64748b;">✕</button>
+          </div>
+          <div class="ocr-preview-row">
+            <img id="ocrThumb" alt="Processed crop" />
+            <input id="ocrDetectedInput" class="text-input" style="flex: 1; min-width: 120px; padding: 7px 10px;" type="text" placeholder="नंबर सुधारें..." />
+            <button id="btnSearchOcrText" class="btn btn-primary btn-sm" type="button">खोजें</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAST BACKUP SEARCH (DUAL METER + DUAL ACCOUNT + VOICE) -->
+      <section class="card">
+        <div class="card-title">
+          <span>🔎 तेज़ सर्च (आखिरी 4–5 अंक या बोलकर)</span>
+        </div>
+        <div class="tabs" style="margin-bottom: 8px;">
+          <button class="tab-btn search-mode-btn active" data-mode="both" type="button">दोनों (मीटर/K.No.)</button>
+          <button class="tab-btn search-mode-btn" data-mode="meter" type="button">मीटर नंबर</button>
+          <button class="tab-btn search-mode-btn" data-mode="account" type="button">अकाउंट/K.No.</button>
+        </div>
+        <div class="input-row">
+          <input id="manualInput" class="text-input" type="text" inputmode="text" placeholder="आखिरी 4-5 अंक या पूरा नंबर लिखें..." />
+          <button id="btnVoiceSearch" class="btn btn-dark" type="button" title="बोलकर खोजें">🎤</button>
+          <button id="btnManualSearch" class="btn btn-primary" type="button">खोजें</button>
+        </div>
+
+        <!-- Fuzzy Match Suggestions -->
+        <div id="fuzzyBox" class="fuzzy-box hidden">
+          <div style="font-size: 12px; font-weight: 800; color: #92400e;">💡 संभावित मिलान (1 टैप में कन्फर्म करें):</div>
+          <div id="fuzzyList"></div>
+        </div>
+      </section>
+
+      <!-- 6. BIG RESULT CARD -->
+      <section id="resultCard" class="card result-card hidden">
+        <div id="dupBanner" class="dup-banner hidden">⚠️ सावधान! यह मीटर पहले ही स्कैन हो चुका है!</div>
+        <div class="seq-hero">
+          <div>
+            <div style="font-size: 11.5px; font-weight: 800; color: #475569;">नया DISCOM क्रमांक</div>
+            <div id="resNewSeq" class="big-seq">#1</div>
+          </div>
+          <div class="old-seq-box">
+            <div style="font-size: 10px; color: #94a3b8; font-weight: 700;">पुराना क्रमांक</div>
+            <div id="resOldSeq" style="font-size: 20px; font-weight: 900;">#1506</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+          <span id="resMatchBadge" class="badge badge-emerald">मीटर नंबर से मिला</span>
+          <span id="resBoxBadge" class="badge badge-blue">📦 Box-1</span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item"><span>ओल्ड मीटर नंबर</span><strong id="resMeterNo">-</strong></div>
+          <div class="meta-item"><span>K.No. / अकाउंट</span><strong id="resKno">-</strong></div>
+          <div class="meta-item" style="grid-column: span 2;"><span>उपभोक्ता नाम</span><strong id="resName">-</strong></div>
+        </div>
+
+        <div class="cond-row" id="resCondRow">
+          <button class="cond-btn" data-cond="OK" type="button">✅ OK</button>
+          <button class="cond-btn" data-cond="Burnt" type="button">🔥 जला हुआ</button>
+          <button class="cond-btn" data-cond="Broken" type="button">💔 टूटा हुआ</button>
+          <button class="cond-btn" data-cond="Serial Faded" type="button">❓ सीरियल मिटा</button>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+          <button id="btnEditResult" class="btn btn-outline btn-sm" style="flex: 1;" type="button">✏️ एडिट करें</button>
+          <button id="btnUndoLast" class="btn btn-red btn-sm" style="flex: 1;" type="button">↩️ पिछला हटाएँ (Undo)</button>
+        </div>
+      </section>
+
+      <!-- 7. STATS & EXPORT SECTION -->
+      <section class="card">
+        <div class="card-title"><span>📊 गिनती और DISCOM रिपोर्ट</span></div>
+        <div class="stats-grid">
+          <div class="stat-box"><span id="statTotal" class="stat-num" style="color:#0f172a;">0</span><span class="stat-lbl">कुल मीटर</span></div>
+          <div class="stat-box"><span id="statDone" class="stat-num" style="color:#059669;">0</span><span class="stat-lbl">स्कैन (Done)</span></div>
+          <div class="stat-box"><span id="statPending" class="stat-num" style="color:#d97706;">0</span><span class="stat-lbl">बाकी (Pending)</span></div>
+          <div class="stat-box"><span id="statExtra" class="stat-num" style="color:#dc2626;">0</span><span class="stat-lbl">एक्स्ट्रा</span></div>
+        </div>
+
+        <label style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
+          <input id="chkBoxInRemark" type="checkbox" style="width: 17px; height: 17px; accent-color: #059669;" />
+          <span>REAMARK कॉलम में Box No. लिखें <span style="color:#64748b;">(डिफ़ॉल्ट बंद)</span></span>
+        </label>
+
+        <div class="export-grid">
+          <button id="btnExportDiscomXlsx" class="btn btn-primary" type="button">📥 DISCOM Excel (.xlsx)</button>
+          <button id="btnExportDiscomCsv" class="btn btn-blue" type="button">📄 DISCOM CSV</button>
+          <button id="btnExportOfficeXlsx" class="btn btn-dark" type="button">📊 ऑफिस रिपोर्ट (.xlsx)</button>
+          <button id="btnShareWhatsApp" class="btn btn-outline" type="button">💬 WhatsApp रिपोर्ट</button>
+        </div>
+      </section>
+
+      <!-- 8. SMOOTH PAGINATED METER LIST -->
+      <section class="card">
+        <div class="card-title">
+          <span>📋 मीटर लिस्ट</span>
+          <span id="listRangeBadge" class="badge badge-gray">0–0 / 0</span>
+        </div>
+
+        <div class="tabs" style="margin-bottom: 8px;">
+          <button class="tab-btn list-filter-btn active" data-filter="all" type="button">सभी</button>
+          <button class="tab-btn list-filter-btn" data-filter="done" type="button">स्कैन (Done)</button>
+          <button class="tab-btn list-filter-btn" data-filter="pending" type="button">बाकी</button>
+          <button class="tab-btn list-filter-btn" data-filter="extra" type="button">एक्स्ट्रा</button>
+        </div>
+
+        <input id="listSearchInput" class="text-input" style="margin-bottom: 10px; padding: 8px 12px; font-size: 13px;" type="text" placeholder="लिस्ट में मीटर नंबर, नाम या K.No. फ़िल्टर करें..." />
+
+        <div id="meterListContainer"></div>
+
+        <div id="paginationBar" class="pagination-bar">
+          <button id="btnPrevPage" class="btn btn-outline btn-sm" type="button">◀ पिछला</button>
+          <select id="selectPageRange" class="select-input" style="width: auto; padding: 6px 10px; font-size: 12px;"></select>
+          <button id="btnNextPage" class="btn btn-outline btn-sm" type="button">अगला ▶</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== MODAL 1: AI SETTINGS ===================== -->
+  <div id="aiModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🤖 Advanced AI सेटिंग्स (Gemini)</h3>
+        <button class="close-btn" data-close="aiModal" type="button">✕</button>
+      </div>
+      <p class="sub-text" style="margin-bottom: 10px;">
+        गंदे, स्क्रैच व गहरे नीले मीटरों को 1 सेकंड में सटीक पढ़ने के लिए Google AI Studio (<strong>aistudio.google.com</strong>) की फ्री Gemini API Key पेस्ट करें।
+      </p>
+      <div class="form-group">
+        <label for="geminiKeyInput">Gemini API Key (AIzaSy...)</label>
+        <input id="geminiKeyInput" class="text-input" type="password" placeholder="AIzaSy..." />
+      </div>
+      <div id="aiTestMsg" style="font-size: 12px; font-weight: 700; margin-bottom: 10px;"></div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="btnTestAi" class="btn btn-blue btn-sm" style="flex: 1;" type="button">🧪 टेस्ट करें</button>
+        <button id="btnSaveAi" class="btn btn-primary btn-sm" style="flex: 1;" type="button">💾 सेव करें</button>
+        <button id="btnClearAi" class="btn btn-red btn-sm" type="button">🗑️ हटाएँ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL 2: COLUMN & SHEET SETTINGS ===================== -->
+  <div id="colModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⚙️ कॉलम, शीट व हेडर सेटिंग्स</h3>
+        <button class="close-btn" data-close="colModal" type="button">✕</button>
+      </div>
+      <div id="sheetSelectGroup" class="form-group hidden">
+        <label for="selSheet">📄 Excel शीट चुनें</label>
+        <select id="selSheet" class="select-input"></select>
+      </div>
+      <div class="form-group">
+        <label for="selHeaderRow">📌 हेडर रो (Header Row)</label>
+        <select id="selHeaderRow" class="select-input"></select>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="selSrCol">क्रमांक (S.No.)</label>
+          <select id="selSrCol" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="selMeterCol">मुख्य ओल्ड मीटर नं. *</label>
+          <select id="selMeterCol" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="selActualMeterCol">दूसरा मीटर नं. (Actual)</label>
+          <select id="selActualMeterCol" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="selKnoCol">प्राथमिक K.No. / Account</label>
+          <select id="selKnoCol" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="selAcCol">दूसरा A/C No. (वैकल्पिक)</label>
+          <select id="selAcCol" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="selNameCol">उपभोक्ता नाम (Name)</label>
+          <select id="selNameCol" class="select-input"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="selRemarkCol">Remark / टिप्पणी कॉलम</label>
+        <select id="selRemarkCol" class="select-input"></select>
+      </div>
+      <button id="btnSaveCols" class="btn btn-primary btn-full" type="button">कॉलम सेटिंग्स सेव करें ✓</button>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL 3: EDIT ROW ===================== -->
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>✏️ मीटर एंट्री एडिट करें</h3>
+        <button class="close-btn" data-close="editModal" type="button">✕</button>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="edNewSeq">नया क्रमांक (New S.no)</label>
+          <input id="edNewSeq" class="text-input" type="number" min="1" />
+        </div>
+        <div class="form-group">
+          <label for="edBox">बॉक्स / कार्टन नं.</label>
+          <input id="edBox" class="text-input" type="number" min="1" />
+        </div>
+        <div class="form-group">
+          <label for="edMeterNo">ओल्ड मीटर नंबर</label>
+          <input id="edMeterNo" class="text-input" type="text" />
+        </div>
+        <div class="form-group">
+          <label for="edKno">K.No. / अकाउंट</label>
+          <input id="edKno" class="text-input" type="text" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="edName">उपभोक्ता नाम</label>
+        <input id="edName" class="text-input" type="text" />
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="edCond">कंडीशन (Condition)</label>
+          <select id="edCond" class="select-input">
+            <option value="OK">✅ OK</option>
+            <option value="Burnt">🔥 जला हुआ (Burnt)</option>
+            <option value="Broken">💔 टूटा हुआ (Broken)</option>
+            <option value="Serial Faded">❓ सीरियल मिटा</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edRemark">रिमार्क (Remark)</label>
+          <input id="edRemark" class="text-input" type="text" placeholder="टिप्पणी..." />
+        </div>
+      </div>
+      <button id="btnSaveEdit" class="btn btn-primary btn-full" type="button">बदलाव सेव करें ✓</button>
+    </div>
+  </div>
+
+  <!-- Hidden Processing Canvas & Toast -->
+  <canvas id="procCanvas" class="hidden"></canvas>
+  <div id="toastBox" class="hidden"></div>
+
+  <!-- External Libraries (Loaded Safely with Graceful Fallbacks) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. CONSTANTS & STATE
+      // ============================================================
+      const DB_NAME = 'DiscomOldMeterSorter_v52';
+      const STORE_NAME = 'datasets';
+      const PAGE_SIZE = 100;
+      const NOISE_NUMBERS = new Set(['13779', '6400', '3200', '240', '530', '50', '2055', '2317', '1472', '2151', '100', '200']);
+
+      const state = {
+        fileName: '',
+        activeSheet: '',
+        sheets: {},
+        headers: [],
+        rows: [],
+        unmatched: [],
+        nextSeq: 1,
+        lastScannedId: null,
+        currentBox: 1,
+        boxLimit: 50,
+        srCol: '__AUTO__',
+        meterCol: '__NONE__',
+        actualMeterCol: '__NONE__',
+        knoCol: '__NONE__',
+        acCol: '__NONE__',
+        nameCol: '__NONE__',
+        remarkCol: '__NONE__',
+        voiceOn: localStorage.getItem('oms_voice') !== '0',
+        geminiKey: localStorage.getItem('oms_gemini_key') || '',
+        camMode: 'handsfree', // 'handsfree' | 'focus'
+        searchMode: 'both',   // 'both' | 'meter' | 'account'
+        listFilter: 'all',    // 'all' | 'done' | 'pending' | 'extra'
+        listSearch: '',
+        currentPage: 1,
+      };
+
+      // Lookup Maps for Instant Search on 20,000+ rows
+      let exactMeterMap = new Map();
+      let exactAccMap = new Map();
+
+      // Hardware / Vision Engine Runtime
+      let barcodeDetector = null;
+      let ocrWorker = null;
+      let ocrStatus = 'loading'; // 'loading' | 'ready' | 'failed'
+      let mediaStream = null;
+      let videoTrack = null;
+      let torchOn = false;
+      let camPaused = false;
+      let scanBusy = false;
+      let cooldownUntil = 0;
+      let scanLoopTimer = null;
+      let lastAiAutoAt = 0;
+      let editingRowId = null;
+      let audioCtx = null;
+
+      // DOM Helper
+      const $ = (id) => document.getElementById(id);
+
+      // ============================================================
+      // 2. TOAST, SOUND & HINDI VOICE
+      // ============================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = $('toastBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+      }
+
+      function playBeep(type) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === 'dup') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.35);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(920, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.14);
+          }
+        } catch (e) {}
+      }
+
+      function speakHindi(text) {
+        if (!state.voiceOn || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'hi-IN';
+          u.rate = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function cleanDigits(val) {
+        return String(val ?? '').replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // ============================================================
+      // 3. INDEXEDDB PERSISTENCE (20,000+ ROWS SAFE)
+      // ============================================================
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveDB() {
+        try {
+          const db = await openDB();
+          const payload = {
+            fileName: state.fileName,
+            activeSheet: state.activeSheet,
+            sheets: state.sheets,
+            headers: state.headers,
+            rows: state.rows,
+            unmatched: state.unmatched,
+            nextSeq: state.nextSeq,
+            lastScannedId: state.lastScannedId,
+            currentBox: state.currentBox,
+            boxLimit: state.boxLimit,
+            srCol: state.srCol,
+            meterCol: state.meterCol,
+            actualMeterCol: state.actualMeterCol,
+            knoCol: state.knoCol,
+            acCol: state.acCol,
+            nameCol: state.nameCol,
+            remarkCol: state.remarkCol,
+          };
+          await new Promise((res, rej) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(payload, 'current');
+            tx.oncomplete = res;
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch (e) {
+          console.warn('IndexedDB save failed:', e);
+        }
+      }
+
+      async function loadDB() {
+        try {
+          const db = await openDB();
+          const saved = await new Promise((res, rej) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const r = tx.objectStore(STORE_NAME).get('current');
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+          });
+          if (saved && saved.rows && saved.rows.length) {
+            Object.assign(state, saved);
+            rebuildIndex();
+          }
+        } catch (e) {
+          console.warn('IndexedDB load failed:', e);
+        }
+      }
+
+      // ============================================================
+      // 4. HYBRID ENGINE STATUS (BARCODE + GEMINI AI + 12s OCR TIMEOUT)
+      // ============================================================
+      function updateEngineUI() {
+        const hasBarcode = !!barcodeDetector;
+        const hasAi = !!state.geminiKey;
+        const hasOcr = ocrStatus === 'ready';
+
+        const layers = [];
+        if (hasBarcode) layers.push('Barcode');
+        if (hasAi) layers.push('Gemini AI');
+        if (hasOcr) layers.push('OCR');
+
+        const pill = $('engineStatusPill');
+        const txt = $('engineStatusText');
+        const hint = $('engineRetryHint');
+
+        if (ocrStatus === 'loading') {
+          pill.className = 'engine-pill warn';
+          const readyStr = layers.length ? `${layers.join(' + ')} चालू • ` : '';
+          txt.textContent = `⚡ ${readyStr}लोकल OCR लोड हो रहा है...`;
+          hint.textContent = '';
+        } else if (ocrStatus === 'ready') {
+          pill.className = 'engine-pill ready';
+          txt.textContent = `✅ हाइब्रिड इंजन तैयार (${layers.join(' + ')})`;
+          hint.textContent = '';
+        } else {
+          if (layers.length) {
+            pill.className = 'engine-pill ready';
+            txt.textContent = `✅ इंजन तैयार (${layers.join(' + ')})`;
+            hint.textContent = '↻ OCR रीट्राई';
+          } else {
+            pill.className = 'engine-pill warn';
+            txt.textContent = '⚠️ OCR लोड नहीं हुआ (मैन्युअल सर्च चालू)';
+            hint.textContent = '↻ रीट्राई';
+          }
+        }
+
+        const aiBtn = $('btnOpenAi');
+        if (hasAi) {
+          aiBtn.classList.add('ai-on');
+          aiBtn.textContent = '✨ AI चालू';
+        } else {
+          aiBtn.classList.remove('ai-on');
+          aiBtn.textContent = '🤖 AI सेटिंग्स';
+        }
+      }
+
+      function initBarcodeDetector() {
+        if ('BarcodeDetector' in window) {
+          try {
+            barcodeDetector = new BarcodeDetector({ formats: ['code_128', 'code_39', 'ean_13', 'ean_8', 'itf', 'codabar', 'qr_code'] });
+          } catch (e) {
+            barcodeDetector = null;
+          }
+        }
+        updateEngineUI();
+      }
+
+      async function initOcrWorker() {
+        if (ocrStatus === 'ready' && ocrWorker) return;
+        ocrStatus = 'loading';
+        updateEngineUI();
+
+        try {
+          // Wait briefly if deferred script is still finishing
+          for (let i = 0; i < 10 && typeof window.Tesseract === 'undefined'; i++) {
+            await new Promise((r) => setTimeout(r, 250));
+          }
+          if (typeof window.Tesseract === 'undefined') throw new Error('Tesseract missing');
+
+          const createTask = (async () => {
+            const w = await window.Tesseract.createWorker('eng');
+            await w.setParameters({ tessedit_char_whitelist: '0123456789', tessedit_pageseg_mode: '7' });
+            return w;
+          })();
+
+          const timeoutTask = new Promise((_, rej) => setTimeout(() => rej(new Error('12s OCR timeout')), 12000));
+          ocrWorker = await Promise.race([createTask, timeoutTask]);
+          ocrStatus = 'ready';
+        } catch (e) {
+          console.warn('OCR init warning:', e.message);
+          ocrWorker = null;
+          ocrStatus = 'failed';
+        }
+        updateEngineUI();
+      }
+
+      // ============================================================
+      // 5. UNIVERSAL EXCEL / CSV PARSING (ANY COLUMN COUNT)
+      // ============================================================
+      function autoDetectCols(headers) {
+        const norm = (h) => String(h || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097F]/g, '');
+        const find = (keys, excl = []) => {
+          for (const k of keys) {
+            const match = headers.find((h) => !excl.includes(h) && norm(h).includes(k));
+            if (match) return match;
+          }
+          return null;
+        };
+
+        const srCol = find(['sno', 'srno', 'slno', 'क्रमांक']) || '__AUTO__';
+        const actualMeterCol = find(['actualoldmeter', 'actualserial', 'actualmeter']) || '__NONE__';
+        const meterCol = find(['oldmeternumber', 'oldmeterno', 'oldmeter', 'meternumber', 'meterno', 'serial'], [actualMeterCol, srCol]) || headers[1] || headers[0] || '__NONE__';
+        const knoCol = find(['kno', 'knumber', 'consumerno'], [meterCol, actualMeterCol]) || '__NONE__';
+        const acCol = find(['acnumber', 'acno', 'accountnumber', 'accountno', 'account'], [knoCol, meterCol, actualMeterCol]) || '__NONE__';
+        const nameCol = find(['consumername', 'customername', 'name'], [meterCol, actualMeterCol]) || '__NONE__';
+        const remarkCol = find(['reamark', 'remarks', 'remark', 'note']) || '__NONE__';
+        return { srCol, meterCol, actualMeterCol, knoCol, acCol, nameCol, remarkCol };
+      }
+
+      function parseAoa(aoa, headerIdx) {
+        const rawHdr = (aoa[headerIdx] || []).map((h, i) => String(h ?? '').replace(/\s+/g, ' ').trim() || `Col_${i + 1}`);
+        const seen = {};
+        const headers = rawHdr.map((h) => {
+          seen[h] = (seen[h] || 0) + 1;
+          return seen[h] === 1 ? h : `${h}_${seen[h]}`;
+        });
+        const rows = [];
+        const ts = Date.now();
+        for (let r = headerIdx + 1; r < aoa.length; r++) {
+          const line = aoa[r];
+          if (!line || line.every((c) => String(c ?? '').trim() === '')) continue;
+          const data = {};
+          for (let c = 0; c < headers.length; c++) data[headers[c]] = String(line[c] ?? '').trim();
+          rows.push({
+            id: `r_${rows.length + 1}_${ts}`,
+            rowIndex: rows.length + 1,
+            data,
+            status: 'pending',
+            newSeq: null,
+            boxNo: null,
+            condition: 'OK',
+            matchedBy: null,
+            scanTime: null,
+          });
+        }
+        return { headers, rows };
+      }
+
+      function parseCsvFallback(text) {
+        const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
+        return lines.map((l) => l.split(',').map((c) => c.replace(/^"|"$/g, '').trim()));
+      }
+
+      function activateSheet(sheetName, resetProgress) {
+        const s = state.sheets[sheetName];
+        if (!s) return;
+        state.activeSheet = sheetName;
+        state.headers = s.headers;
+        state.rows = s.rows;
+        const det = autoDetectCols(state.headers);
+        Object.assign(state, det);
+        if (resetProgress) {
+          state.nextSeq = 1;
+          state.currentBox = 1;
+          state.lastScannedId = null;
+          state.unmatched = [];
+        } else {
+          state.nextSeq = state.rows.reduce((m, r) => Math.max(m, r.newSeq || 0), 0) + 1;
+        }
+        state.currentPage = 1;
+        rebuildIndex();
+        saveDB();
+        renderAll();
+      }
+
+      async function handleFileUpload(file) {
+        try {
+          const sheets = {};
+          let bestSheet = 'Sheet1';
+          let maxRows = -1;
+
+          if (typeof window.XLSX !== 'undefined') {
+            const buf = await file.arrayBuffer();
+            const wb = window.XLSX.read(new Uint8Array(buf), { type: 'array', raw: false });
+            for (const name of wb.SheetNames) {
+              const aoa = window.XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: false, defval: '' });
+              if (!aoa || aoa.length < 2) continue;
+              let hIdx = 0;
+              for (let r = 0; r < Math.min(10, aoa.length); r++) {
+                if (aoa[r].filter((c) => String(c ?? '').trim() !== '').length >= 2) { hIdx = r; break; }
+              }
+              const parsed = parseAoa(aoa, hIdx);
+              if (parsed.rows.length) {
+                sheets[name] = {
+                  headers: parsed.headers,
+                  rows: parsed.rows,
+                  headerIdx: hIdx,
+                  previewRows: aoa.slice(0, 10),
+                  rawAoa: aoa.length <= 25000 ? aoa : null,
+                };
+                if (parsed.rows.length > maxRows) { maxRows = parsed.rows.length; bestSheet = name; }
+              }
+            }
+          } else if (file.name.toLowerCase().endsWith('.csv')) {
+            const text = await file.text();
+            const aoa = parseCsvFallback(text);
+            const parsed = parseAoa(aoa, 0);
+            sheets['CSV'] = { headers: parsed.headers, rows: parsed.rows, headerIdx: 0, previewRows: aoa.slice(0, 10), rawAoa: aoa };
+            bestSheet = 'CSV';
+          } else {
+            showToast('Excel लाइब्रेरी लोड नहीं हुई — कृपया इंटरनेट चेक करें या CSV चुनें');
+            return;
+          }
+
+          if (!Object.keys(sheets).length) {
+            showToast('फाइल में कोई वैध डेटा नहीं मिला!');
+            return;
+          }
+
+          state.fileName = file.name;
+          state.sheets = sheets;
+          activateSheet(bestSheet, true);
+          showToast(`✅ ${state.rows.length} मीटर • ${state.headers.length} कॉलम लोड हो गए!`);
+        } catch (err) {
+          console.error(err);
+          showToast('फाइल पढ़ने में त्रुटि आई — कृपया सही .xlsx या .csv चुनें');
+        }
+      }
+
+      function loadDemoData() {
+        const headers = [
+          'S.no', 'SUB DIVISION', 'KNO.', 'CONSUMER NAME', 'OLD METER NUMBER',
+          'Actual OLD Meter Serial No', 'PHASE', 'STATUS', 'FINAL READING',
+          'NEW METER NUMBER', 'INITIAL READING', 'DATE', 'METER MAKE',
+          'TN NUMBER', 'A/C NUMBER', 'REAMARK'
+        ];
+        const sample = [
+          ['1', 'AEN Khamanore', '210451000001', 'PARTAP SINGH', '30627602', '30627602', '1-Phase', 'OK', '15856', '29014510', '0', '13-01-2026', 'HPL Socomec', '2151', '14050001', ''],
+          ['2', 'AEN Khamanore', '210451000002', 'PRATHVI RAJ', '18020734', '18020734', '1-Phase', 'OK', '10727', '29014511', '0', '13-01-2026', 'HPL Socomec', '2055', '14050002', ''],
+          ['3', 'AEN Khamanore', '210451000003', 'KASTUR CHAND BAPANA', '6408205', '6408205', '1-Phase', 'OK', '10094', '29014512', '0', '13-01-2026', 'Genus', '2055', '14050003', ''],
+          ['4', 'AEN Khamanore', '210451000004', 'NARAYAN SINGH', '2478073', '2478073', '1-Phase', 'OK', '9786', '29014513', '0', '13-01-2026', 'Genus', '2317', '14050004', ''],
+          ['5', 'AEN Khamanore', '210451000005', 'RATAN SINGH', '19769133', '19769133', '1-Phase', 'OK', '13241', '29014514', '0', '13-01-2026', 'Himachal', '1472', '14050005', ''],
+          ['6', 'AEN Khamanore', '210451000006', 'BHOPAL SINGH', '30987048', '30987048', '1-Phase', 'OK', '7167', '29014515', '0', '13-01-2026', 'HPL Socomec', '2151', '14050006', ''],
+          ['7', 'AEN Khamanore', '210451000007', 'LEHARI LAL JI', '8222153', '28123509', '1-Phase', 'Defective', '2285', '29014516', '0', '25-02-2026', 'L&T', '1138', '14050007', ''],
+          ['8', 'AEN Khamanore', '210451000008', 'PRAKASH SUTHAR', '138706', '138706', '1-Phase', 'OK', '2848', '29014517', '0', '11-01-2026', 'Capital Power', '1358', '14050008', ''],
+          ['9', 'AEN Khamanore', '210451000009', 'CHUN SINGH PARMAR', '11918332', '11918332', '1-Phase', 'Defective', '790', '29014518', '0', '04-08-2026', 'Genus', '1472', '14050009', ''],
+          ['10', 'AEN Khamanore', '210451000010', 'GANPAT SINGH', '122447', '122447', '1-Phase', 'OK', '16510', '29014519', '0', '13-01-2026', 'Avon Meters', '175', '14050010', ''],
+        ];
+        const aoa = [headers, ...sample];
+        const parsed = parseAoa(aoa, 0);
+        state.fileName = 'AVVNL_10_REAL_METERS_DEMO.xlsx';
+        state.sheets = { 'Sheet1': { headers: parsed.headers, rows: parsed.rows, headerIdx: 0, previewRows: aoa.slice(0, 5), rawAoa: aoa } };
+        activateSheet('Sheet1', true);
+        showToast('✅ 10 असली मीटर • 16 कॉलम सैंपल लोड हो गया!');
+      }
+
+      // ============================================================
+      // 6. LOOKUP INDEX & MATCHING ENGINE (EXACT + SUFFIX + FUZZY)
+      // ============================================================
+      function getRowVal(row, col) {
+        if (!col || col === '__NONE__') return '';
+        if (col === '__AUTO__') return String(row.rowIndex);
+        return String(row.data[col] ?? '').trim();
+      }
+
+      function rebuildIndex() {
+        exactMeterMap = new Map();
+        exactAccMap = new Map();
+        for (const r of state.rows) {
+          const m1 = cleanDigits(getRowVal(r, state.meterCol));
+          const m2 = cleanDigits(getRowVal(r, state.actualMeterCol));
+          const k1 = cleanDigits(getRowVal(r, state.knoCol));
+          const k2 = cleanDigits(getRowVal(r, state.acCol));
+          if (m1) exactMeterMap.set(m1, r);
+          if (m2) exactMeterMap.set(m2, r);
+          if (k1) exactAccMap.set(k1, r);
+          if (k2) exactAccMap.set(k2, r);
+        }
+      }
+
+      function levenshtein(a, b) {
+        if (Math.abs(a.length - b.length) > 2) return 99;
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function searchQuery(rawInput, modeOverride) {
+        const q = cleanDigits(rawInput);
+        if (!q || q.length < 3) {
+          showToast('कम से कम 3–4 अंक दर्ज करें');
+          return false;
+        }
+        const mode = modeOverride || state.searchMode;
+        $('fuzzyBox').classList.add('hidden');
+
+        // 1. Exact Match
+        if (mode !== 'account' && exactMeterMap.has(q)) {
+          handleMatch(exactMeterMap.get(q), 'मीटर नंबर से मिला');
+          return true;
+        }
+        if (mode !== 'meter' && exactAccMap.has(q)) {
+          handleMatch(exactAccMap.get(q), 'K.No. / अकाउंट से मिला');
+          return true;
+        }
+
+        // 2. Suffix / Substring Match (last 4-5 digits)
+        const suffixMatches = [];
+        for (const r of state.rows) {
+          const m1 = cleanDigits(getRowVal(r, state.meterCol));
+          const m2 = cleanDigits(getRowVal(r, state.actualMeterCol));
+          const k1 = cleanDigits(getRowVal(r, state.knoCol));
+          const k2 = cleanDigits(getRowVal(r, state.acCol));
+          if (mode !== 'account' && ((m1 && m1.endsWith(q)) || (m2 && m2.endsWith(q)))) {
+            suffixMatches.push({ row: r, by: 'मीटर नंबर से मिला' });
+          } else if (mode !== 'meter' && ((k1 && k1.endsWith(q)) || (k2 && k2.endsWith(q)))) {
+            suffixMatches.push({ row: r, by: 'K.No. / अकाउंट से मिला' });
+          }
+          if (suffixMatches.length >= 6) break;
+        }
+
+        if (suffixMatches.length === 1) {
+          handleMatch(suffixMatches[0].row, suffixMatches[0].by);
+          return true;
+        }
+        if (suffixMatches.length > 1) {
+          showFuzzySuggestions(suffixMatches);
+          return false;
+        }
+
+        // 3. Fuzzy Match (1-2 digit OCR error tolerance)
+        if (q.length >= 5) {
+          const fuzzy = [];
+          for (const r of state.rows) {
+            const m1 = cleanDigits(getRowVal(r, state.meterCol));
+            const m2 = cleanDigits(getRowVal(r, state.actualMeterCol));
+            const d1 = m1 ? levenshtein(q, m1) : 99;
+            const d2 = m2 ? levenshtein(q, m2) : 99;
+            if (Math.min(d1, d2) <= 2) fuzzy.push({ row: r, by: 'संभावित मिलान (OCR)' });
+            if (fuzzy.length >= 5) break;
+          }
+          if (fuzzy.length) {
+            showFuzzySuggestions(fuzzy);
+            return false;
+          }
+        }
+
+        // 4. Unmatched Extra
+        state.unmatched.unshift({ code: rawInput, time: new Date().toLocaleTimeString('hi-IN') });
+        saveDB();
+        renderStatsAndList();
+        playBeep('dup');
+        showToast(`❌ लिस्ट में नहीं मिला: ${rawInput} (एक्स्ट्रा में जुड़ा)`);
+        return false;
+      }
+
+      function showFuzzySuggestions(items) {
+        const box = $('fuzzyBox');
+        const list = $('fuzzyList');
+        list.innerHTML = items.map((it) => {
+          const r = it.row;
+          const m = getRowVal(r, state.meterCol);
+          const sr = getRowVal(r, state.srCol);
+          const nm = getRowVal(r, state.nameCol);
+          return `<div class="fuzzy-item">
+            <div><strong>#${escapeHtml(sr)}</strong> • ${escapeHtml(m)}<div style="font-size:11px;color:#475569;">${escapeHtml(nm)}</div></div>
+            <button class="btn btn-primary btn-sm" type="button" data-pick="${r.id}" data-by="${escapeHtml(it.by)}">चुनें ✓</button>
+          </div>`;
+        }).join('');
+        box.classList.remove('hidden');
+        list.querySelectorAll('[data-pick]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = state.rows.find((x) => x.id === btn.dataset.pick);
+            if (row) {
+              box.classList.add('hidden');
+              handleMatch(row, btn.dataset.by);
+            }
+          });
+        });
+      }
+
+      function getCurrentBoxCount() {
+        return state.rows.filter((r) => r.status === 'done' && r.boxNo === state.currentBox).length;
+      }
+
+      function handleMatch(row, matchedBy) {
+        cooldownUntil = Date.now() + 2500;
+        if (row.status === 'done') {
+          playBeep('dup');
+          speakHindi(`सावधान! यह मीटर पहले ही नया नंबर ${row.newSeq} पर स्कैन हो चुका है`);
+          renderResultCard(row, true);
+          return;
+        }
+
+        // Auto Box Increment
+        if (state.boxLimit > 0 && getCurrentBoxCount() >= state.boxLimit) {
+          state.currentBox++;
+        }
+
+        row.status = 'done';
+        row.newSeq = state.nextSeq++;
+        row.boxNo = state.currentBox;
+        row.matchedBy = matchedBy;
+        row.scanTime = new Date().toLocaleTimeString('hi-IN');
+        state.lastScannedId = row.id;
+
+        playBeep('ok');
+        const oldSr = getRowVal(row, state.srCol);
+        speakHindi(`नया नंबर ${row.newSeq}, पुराना क्रमांक ${oldSr}`);
+
+        saveDB();
+        renderResultCard(row, false);
+        renderStatsAndList();
+      }
+
+      function renderResultCard(row, isDuplicate) {
+        const card = $('resultCard');
+        card.classList.remove('hidden');
+        card.classList.toggle('duplicate', !!isDuplicate);
+        $('dupBanner').classList.toggle('hidden', !isDuplicate);
+        $('resNewSeq').textContent = `#${row.newSeq}`;
+        $('resOldSeq').textContent = `#${getRowVal(row, state.srCol)}`;
+        $('resMatchBadge').textContent = row.matchedBy || 'मिलान हुआ';
+        $('resBoxBadge').textContent = `📦 Box-${row.boxNo || state.currentBox}`;
+        $('resMeterNo').textContent = getRowVal(row, state.meterCol) || getRowVal(row, state.actualMeterCol) || '-';
+        $('resKno').textContent = getRowVal(row, state.knoCol) || getRowVal(row, state.acCol) || '-';
+        $('resName').textContent = getRowVal(row, state.nameCol) || '-';
+        card.dataset.rowId = row.id;
+
+        document.querySelectorAll('#resCondRow .cond-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.cond === (row.condition || 'OK'));
+        });
+      }
+
+      // ============================================================
+      // 7. CAMERA, BARCODE, GEMINI AI & PREPROCESSED OCR
+      // ============================================================
+      async function startCamera() {
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false,
+          });
+          const vid = $('camVideo');
+          vid.srcObject = mediaStream;
+          await vid.play();
+          videoTrack = mediaStream.getVideoTracks()[0];
+
+          vid.classList.remove('hidden');
+          $('camPlaceholder').classList.add('hidden');
+          $('camStatusChip').classList.remove('hidden');
+          $('btnStartCam').textContent = '⏹️ कैमरा बंद करें';
+          $('btnPauseCam').classList.remove('hidden');
+          $('btnTorch').classList.remove('hidden');
+          $('zoomRow').classList.toggle('hidden', state.camMode !== 'focus');
+          $('focusOverlay').classList.toggle('hidden', state.camMode !== 'focus');
+
+          camPaused = false;
+          $('btnPauseCam').textContent = '⏸️ रोकें';
+          startScanLoop();
+        } catch (e) {
+          showToast('कैमरा अनुमति नहीं मिली — कृपया ब्राउज़र सेटिंग चेक करें');
+        }
+      }
+
+      function stopCamera() {
+        clearInterval(scanLoopTimer);
+        scanLoopTimer = null;
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+          videoTrack = null;
+        }
+        torchOn = false;
+        $('camVideo').classList.add('hidden');
+        $('camPlaceholder').classList.remove('hidden');
+        $('camStatusChip').classList.add('hidden');
+        $('focusOverlay').classList.add('hidden');
+        $('btnStartCam').textContent = '📷 कैमरा चालू करें';
+        $('btnPauseCam').classList.add('hidden');
+        $('btnTorch').classList.add('hidden');
+        $('zoomRow').classList.add('hidden');
+      }
+
+      function startScanLoop() {
+        clearInterval(scanLoopTimer);
+        scanLoopTimer = setInterval(async () => {
+          if (!mediaStream || camPaused || scanBusy || Date.now() < cooldownUntil) return;
+          const vid = $('camVideo');
+          if (vid.readyState < 2) return;
+
+          // Layer 1: Fast Native BarcodeDetector (0.2s)
+          if (barcodeDetector) {
+            try {
+              const codes = await barcodeDetector.detect(vid);
+              if (codes && codes.length) {
+                const raw = cleanDigits(codes[0].rawValue);
+                if (raw.length >= 5) {
+                  $('camStatusChip').textContent = `✅ बारकोड: ${raw}`;
+                  searchQuery(raw, 'meter');
+                  return;
+                }
+              }
+            } catch (e) {}
+          }
+
+          // Layer 2: Hands-Free Auto Gemini AI (every 3.5s if key set)
+          if (state.camMode === 'handsfree' && state.geminiKey && Date.now() - lastAiAutoAt > 3500) {
+            lastAiAutoAt = Date.now();
+            await captureAndScan(true);
+          }
+        }, 250);
+      }
+
+      function extractBestMeterToken(text) {
+        const tokens = (String(text || '').match(/\d{5,12}/g) || []).filter((t) => !NOISE_NUMBERS.has(t));
+        if (!tokens.length) return '';
+        // Prefer exact match in loaded Excel list first!
+        for (const t of tokens) {
+          if (exactMeterMap.has(t) || exactAccMap.has(t)) return t;
+        }
+        // Otherwise pick longest plausible serial number (6-9 digits)
+        tokens.sort((a, b) => b.length - a.length);
+        return tokens[0];
+      }
+
+      function preprocessToCanvas(sourceEl, isCrop) {
+        const canvas = $('procCanvas');
+        const ctx = canvas.getContext('2d');
+        const sw = sourceEl.videoWidth || sourceEl.naturalWidth || 640;
+        const sh = sourceEl.videoHeight || sourceEl.naturalHeight || 480;
+
+        let sx = 0, sy = 0, cw = sw, ch = sh;
+        if (isCrop) {
+          cw = Math.floor(sw * 0.82);
+          ch = Math.floor(sh * 0.24);
+          sx = Math.floor((sw - cw) / 2);
+          sy = Math.floor((sh - ch) / 2);
+        }
+
+        const targetW = Math.min(640, cw);
+        const targetH = Math.max(80, Math.floor((targetW / cw) * ch));
+        canvas.width = targetW;
+        canvas.height = targetH;
+        ctx.drawImage(sourceEl, sx, sy, cw, ch, 0, 0, targetW, targetH);
+
+        // Grayscale + Auto-Invert (for dark blue Genus meters) + Contrast Stretch
+        const img = ctx.getImageData(0, 0, targetW, targetH);
+        const d = img.data;
+        let sumLum = 0;
+        const lum = new Uint8Array(targetW * targetH);
+        for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+          const v = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0;
+          lum[p] = v;
+          sumLum += v;
+        }
+        const avg = sumLum / lum.length;
+        const invert = avg < 105; // Dark blue/black background detected
+
+        for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+          let v = invert ? 255 - lum[p] : lum[p];
+          v = v > avg ? Math.min(255, v * 1.25) : Math.max(0, v * 0.65);
+          d[i] = d[i + 1] = d[i + 2] = v;
+        }
+        ctx.putImageData(img, 0, 0);
+        return canvas;
+      }
+
+      async function callGeminiVision(dataUrl) {
+        const base64 = dataUrl.split(',')[1];
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+        const body = {
+          contents: [{
+            parts: [
+              { text: 'Extract ONLY the electricity meter printed Serial Number (S.No. / Sr.No., typically 6 to 10 digits). Ignore 240V, 5-30A, 6400, 3200, IS:13779, MM/YY dates, and LCD kWh readings. Reply with digits ONLY. If none found, reply NONE.' },
+              { inline_data: { mime_type: 'image/jpeg', data: base64 } }
+            ]
+          }]
+        };
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error('Gemini HTTP ' + res.status);
+        const json = await res.json();
+        return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      }
+
+      async function scanSourceElement(sourceEl, isAutoBg) {
+        if (scanBusy) return;
+        scanBusy = true;
+        $('camStatusChip').textContent = '⏳ स्कैन हो रहा है...';
+
+        try {
+          const useCrop = state.camMode === 'focus';
+          const canvas = preprocessToCanvas(sourceEl, useCrop);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          let detected = '';
+
+          // Try Gemini AI first if API key is configured
+          if (state.geminiKey) {
+            try {
+              const rawAi = await callGeminiVision(dataUrl);
+              detected = extractBestMeterToken(rawAi);
+            } catch (e) {
+              console.warn('Gemini fallback to OCR:', e.message);
+            }
+          }
+
+          // Fallback to Local Tesseract OCR
+          if (!detected && ocrStatus === 'ready' && ocrWorker) {
+            const { data } = await ocrWorker.recognize(canvas);
+            detected = extractBestMeterToken(data.text);
+          }
+
+          if (!isAutoBg) {
+            $('ocrThumb').src = dataUrl;
+            $('ocrDetectedInput').value = detected;
+            $('ocrPreviewBox').classList.remove('hidden');
+          }
+
+          if (detected) {
+            $('camStatusChip').textContent = `✅ मिला: ${detected}`;
+            searchQuery(detected, 'both');
+          } else if (!isAutoBg) {
+            showToast('नंबर साफ़ नहीं पढ़ा गया — ऊपर बॉक्स में सुधारकर खोजें');
+          }
+        } catch (err) {
+          console.error(err);
+          if (!isAutoBg) showToast('स्कैन करने में त्रुटि आई');
+        } finally {
+          scanBusy = false;
+          if (mediaStream && !camPaused) $('camStatusChip').textContent = '⚡ स्कैनर चालू';
+        }
+      }
+
+      async function captureAndScan(isAutoBg) {
+        const vid = $('camVideo');
+        if (!mediaStream || vid.readyState < 2) {
+          if (!isAutoBg) showToast('पहले कैमरा चालू करें या फोटो चुनें');
+          return;
+        }
+        await scanSourceElement(vid, isAutoBg);
+      }
+
+      // ============================================================
+      // 8. EXPORTS (DISCOM EXCEL, DISCOM CSV, OFFICE 3-SHEET, WHATSAPP)
+      // ============================================================
+      function getScannedSorted() {
+        return state.rows.filter((r) => r.status === 'done').sort((a, b) => (a.newSeq || 0) - (b.newSeq || 0));
+      }
+
+      function buildDiscomRows() {
+        const scanned = getScannedSorted();
+        const writeBox = $('chkBoxInRemark').checked;
+        return scanned.map((r, idx) => {
+          const out = {};
+          for (const h of state.headers) {
+            let val = r.data[h] ?? '';
+            if (h === state.srCol) val = String(idx + 1);
+            if (writeBox && h === state.remarkCol) {
+              val = val ? `${val} | Box-${r.boxNo || 1}` : `Box-${r.boxNo || 1}`;
+            }
+            out[h] = String(val);
+          }
+          return out;
+        });
+      }
+
+      function exportDiscomXlsx() {
+        const rows = buildDiscomRows();
+        if (!rows.length) { showToast('अभी कोई मीटर स्कैन नहीं हुआ है!'); return; }
+        if (typeof window.XLSX === 'undefined') { exportDiscomCsv(); return; }
+
+        const ws = window.XLSX.utils.json_to_sheet(rows, { header: state.headers });
+        // Wide columns + force string cells so MS Excel never shows ### or 2.9E+07
+        ws['!cols'] = state.headers.map((h) => ({ wch: Math.max(14, h.length + 4) }));
+        const range = window.XLSX.utils.decode_range(ws['!ref']);
+        for (let R = range.s.r + 1; R <= range.e.r; R++) {
+          for (let C = range.s.c; C <= range.e.c; C++) {
+            const addr = window.XLSX.utils.encode_cell({ r: R, c: C });
+            if (ws[addr] && ws[addr].v !== undefined) {
+              ws[addr].t = 's';
+              ws[addr].z = '@';
+            }
+          }
+        }
+        const wb = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(wb, ws, 'DISCOM_Sorted');
+        window.XLSX.writeFile(wb, `DISCOM_Sorted_${rows.length}_Meters.xlsx`);
+        showToast(`✅ DISCOM Excel (${rows.length} मीटर) डाउनलोड हो गई!`);
+      }
+
+      function exportDiscomCsv() {
+        const rows = buildDiscomRows();
+        if (!rows.length) { showToast('अभी कोई मीटर स्कैन नहीं हुआ है!'); return; }
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = [state.headers.map(esc).join(',')];
+        for (const r of rows) lines.push(state.headers.map((h) => esc(r[h])).join(','));
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `DISCOM_Sorted_${rows.length}_Meters.csv`;
+        a.click();
+        showToast('✅ DISCOM CSV डाउनलोड हो गई!');
+      }
+
+      function exportOfficeXlsx() {
+        if (typeof window.XLSX === 'undefined') { showToast('Excel लाइब्रेरी लोड नहीं हुई'); return; }
+        const wb = window.XLSX.utils.book_new();
+
+        const scanned = getScannedSorted().map((r) => ({
+          'New S.no': r.newSeq,
+          'Old S.no': getRowVal(r, state.srCol),
+          'Old Meter No.': getRowVal(r, state.meterCol),
+          'Actual Meter No.': getRowVal(r, state.actualMeterCol),
+          'K.No.': getRowVal(r, state.knoCol),
+          'Consumer Name': getRowVal(r, state.nameCol),
+          'Box No.': `Box-${r.boxNo || 1}`,
+          'Condition': r.condition || 'OK',
+          'Match Type': r.matchedBy || '',
+          'Scan Time': r.scanTime || '',
+        }));
+
+        const pending = state.rows.filter((r) => r.status !== 'done').map((r) => ({
+          'Old S.no': getRowVal(r, state.srCol),
+          'Old Meter No.': getRowVal(r, state.meterCol),
+          'K.No.': getRowVal(r, state.knoCol),
+          'Consumer Name': getRowVal(r, state.nameCol),
+        }));
+
+        const extra = state.unmatched.map((u, i) => ({ 'S.no': i + 1, 'Scanned Value': u.code, 'Time': u.time }));
+
+        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(scanned.length ? scanned : [{ Info: 'No scanned meters' }]), 'Scanned_Details');
+        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(pending.length ? pending : [{ Info: 'All meters done!' }]), 'Pending_Meters');
+        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(extra.length ? extra : [{ Info: 'No extra meters' }]), 'Unmatched_Extra');
+        window.XLSX.writeFile(wb, `Office_Report_${state.rows.length}_Meters.xlsx`);
+        showToast('✅ 3-शीट ऑफिस रिपोर्ट डाउनलोड हो गई!');
+      }
+
+      function shareWhatsApp() {
+        const total = state.rows.length;
+        const done = state.rows.filter((r) => r.status === 'done').length;
+        const pending = total - done;
+        const msg = `⚡ *ओल्ड मीटर DISCOM रिपोर्ट*\n📄 फाइल: ${state.fileName}\n📊 कुल मीटर: ${total}\n✅ स्कैन (Done): ${done}\n⏳ बाकी (Pending): ${pending}\n❌ एक्स्ट्रा: ${state.unmatched.length}\n📦 वर्तमान कार्टन: Box-${state.currentBox}`;
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('📋 रिपोर्ट कॉपी हो गई — WhatsApp खुल रहा है');
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      }
+
+      // ============================================================
+      // 9. UI RENDERING & PAGINATION (100 / PAGE)
+      // ============================================================
+      function renderAll() {
+        const hasData = state.rows.length > 0;
+        $('workspace').classList.toggle('hidden', !hasData);
+        $('btnResetData').classList.toggle('hidden', !hasData);
+        $('datasetBadge').textContent = hasData ? `✅ ${state.rows.length} मीटर • ${state.headers.length} कॉलम` : 'कोई फाइल नहीं';
+        $('datasetBadge').className = hasData ? 'badge badge-emerald' : 'badge badge-gray';
+
+        const vBtn = $('btnToggleVoice');
+        vBtn.textContent = state.voiceOn ? '🔊 आवाज़ ऑन' : '🔇 आवाज़ ऑफ';
+        vBtn.classList.toggle('voice-off', !state.voiceOn);
+
+        $('selectBoxMode').value = String(state.boxLimit);
+        updateEngineUI();
+        if (hasData) renderStatsAndList();
+      }
+
+      function renderStatsAndList() {
+        const total = state.rows.length;
+        const done = state.rows.filter((r) => r.status === 'done').length;
+        $('statTotal').textContent = total;
+        $('statDone').textContent = done;
+        $('statPending').textContent = total - done;
+        $('statExtra').textContent = state.unmatched.length;
+
+        const boxCnt = getCurrentBoxCount();
+        $('boxCounterLabel').textContent = state.boxLimit > 0
+          ? `📦 Box-${state.currentBox} (${boxCnt} / ${state.boxLimit})`
+          : `📦 Box-${state.currentBox} (${boxCnt} मीटर)`;
+
+        const container = $('meterListContainer');
+        if (state.listFilter === 'extra') {
+          $('paginationBar').classList.add('hidden');
+          $('listRangeBadge').textContent = `एक्स्ट्रा: ${state.unmatched.length}`;
+          if (!state.unmatched.length) {
+            container.innerHTML = '<p class="sub-text" style="text-align:center;padding:16px;">कोई एक्स्ट्रा मीटर नहीं है।</p>';
+            return;
+          }
+          container.innerHTML = state.unmatched.map((u, i) => `
+            <div class="meter-row">
+              <div class="meter-row-info">
+                <div class="meter-row-title"><span class="badge badge-red">एक्स्ट्रा #${i + 1}</span> ${escapeHtml(u.code)}</div>
+                <div class="meter-row-sub">समय: ${escapeHtml(u.time)}</div>
+              </div>
+            </div>`).join('');
+          return;
+        }
+
+        const q = state.listSearch.trim().toLowerCase();
+        let filtered = state.rows.filter((r) => {
+          if (state.listFilter === 'done' && r.status !== 'done') return false;
+          if (state.listFilter === 'pending' && r.status === 'done') return false;
+          if (!q) return true;
+          const hay = `${getRowVal(r, state.srCol)} ${getRowVal(r, state.meterCol)} ${getRowVal(r, state.actualMeterCol)} ${getRowVal(r, state.knoCol)} ${getRowVal(r, state.nameCol)}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (state.listFilter === 'done') {
+          filtered.sort((a, b) => (b.newSeq || 0) - (a.newSeq || 0));
+        }
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        const start = (state.currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        $('listRangeBadge').textContent = filtered.length ? `${start + 1}–${start + pageItems.length} / ${filtered.length}` : '0 / 0';
+        $('paginationBar').classList.toggle('hidden', filtered.length <= PAGE_SIZE);
+
+        const sel = $('selectPageRange');
+        sel.innerHTML = '';
+        for (let p = 1; p <= totalPages; p++) {
+          const s = (p - 1) * PAGE_SIZE + 1;
+          const e = Math.min(p * PAGE_SIZE, filtered.length);
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = `${s}–${e}`;
+          if (p === state.currentPage) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        $('btnPrevPage').disabled = state.currentPage <= 1;
+        $('btnNextPage').disabled = state.currentPage >= totalPages;
+
+        if (!pageItems.length) {
+          container.innerHTML = '<p class="sub-text" style="text-align:center;padding:16px;">कोई मीटर नहीं मिला।</p>';
+          return;
+        }
+
+        container.innerHTML = pageItems.map((r) => {
+          const isDone = r.status === 'done';
+          const mNo = getRowVal(r, state.meterCol) || getRowVal(r, state.actualMeterCol) || '-';
+          const kno = getRowVal(r, state.knoCol) || getRowVal(r, state.acCol);
+          const name = getRowVal(r, state.nameCol);
+          const oldSr = getRowVal(r, state.srCol);
+          return `<div class="meter-row ${isDone ? 'done' : ''}">
+            <div class="meter-row-info">
+              <div class="meter-row-title">
+                ${isDone ? `<span class="badge badge-emerald">नया #${r.newSeq}</span>` : ''}
+                <span class="badge badge-gray">पुराना #${escapeHtml(oldSr)}</span>
+                <span>${escapeHtml(mNo)}</span>
+              </div>
+              <div class="meter-row-sub">
+                ${name ? escapeHtml(name) + ' • ' : ''}${kno ? 'K.No: ' + escapeHtml(kno) : ''}
+                ${isDone ? ` • 📦 Box-${r.boxNo || 1} • ${escapeHtml(r.condition || 'OK')}` : ''}
+              </div>
+            </div>
+            <div class="meter-row-actions">
+              <button class="btn btn-outline btn-sm" type="button" data-edit="${r.id}">✏️</button>
+              <button class="btn ${isDone ? 'btn-red' : 'btn-primary'} btn-sm" type="button" data-toggle="${r.id}">${isDone ? '✕' : '✓'}</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      // ============================================================
+      // 10. MODALS (EDIT ROW, COLUMN SETTINGS, AI SETTINGS)
+      // ============================================================
+      function openEditModal(rowId) {
+        const r = state.rows.find((x) => x.id === rowId);
+        if (!r) return;
+        editingRowId = rowId;
+        $('edNewSeq').value = r.newSeq || '';
+        $('edBox').value = r.boxNo || state.currentBox;
+        $('edMeterNo').value = getRowVal(r, state.meterCol);
+        $('edKno').value = getRowVal(r, state.knoCol);
+        $('edName').value = getRowVal(r, state.nameCol);
+        $('edCond').value = r.condition || 'OK';
+        $('edRemark').value = getRowVal(r, state.remarkCol);
+        $('editModal').classList.remove('hidden');
+      }
+
+      function populateColModal(headers, selMap) {
+        const fill = (id, allowNone, allowAuto, currentVal) => {
+          const el = $(id);
+          let html = '';
+          if (allowAuto) html += `<option value="__AUTO__">ऑटो (1, 2, 3...)</option>`;
+          if (allowNone) html += `<option value="__NONE__">-- कोई नहीं --</option>`;
+          html += headers.map((h) => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
+          el.innerHTML = html;
+          el.value = currentVal || (allowAuto ? '__AUTO__' : '__NONE__');
+        };
+        fill('selSrCol', false, true, selMap.srCol);
+        fill('selMeterCol', true, false, selMap.meterCol);
+        fill('selActualMeterCol', true, false, selMap.actualMeterCol);
+        fill('selKnoCol', true, false, selMap.knoCol);
+        fill('selAcCol', true, false, selMap.acCol);
+        fill('selNameCol', true, false, selMap.nameCol);
+        fill('selRemarkCol', true, false, selMap.remarkCol);
+      }
+
+      // ============================================================
+      // 11. EVENT LISTENERS
+      // ============================================================
+      $('fileInput').addEventListener('change', (e) => {
+        if (e.target.files[0]) handleFileUpload(e.target.files[0]);
+        e.target.value = '';
+      });
+      $('btnLoadDemo').addEventListener('click', loadDemoData);
+      $('btnResetData').addEventListener('click', () => {
+        stopCamera();
+        state.rows = [];
+        state.headers = [];
+        state.unmatched = [];
+        state.fileName = '';
+        saveDB();
+        $('resultCard').classList.add('hidden');
+        renderAll();
+        showToast('डेटा रीसेट हो गया — नई फाइल अपलोड करें');
+      });
+
+      $('btnToggleVoice').addEventListener('click', () => {
+        state.voiceOn = !state.voiceOn;
+        localStorage.setItem('oms_voice', state.voiceOn ? '1' : '0');
+        renderAll();
+      });
+
+      $('engineStatusPill').addEventListener('click', () => {
+        if (ocrStatus === 'failed') {
+          showToast('लोकल OCR दोबारा लोड हो रहा है...');
+          initOcrWorker();
+        } else {
+          $('geminiKeyInput').value = state.geminiKey;
+          $('aiTestMsg').textContent = '';
+          $('aiModal').classList.remove('hidden');
+        }
+      });
+
+      // Box Tracker
+      $('selectBoxMode').addEventListener('change', (e) => {
+        state.boxLimit = Number(e.target.value) || 0;
+        saveDB();
+        renderStatsAndList();
+      });
+      $('btnNewBox').addEventListener('click', () => {
+        state.currentBox++;
+        saveDB();
+        renderStatsAndList();
+        showToast(`📦 नया कार्टन Box-${state.currentBox} चालू`);
+      });
+
+      // Camera Mode Tabs
+      $('tabHandsFree').addEventListener('click', () => {
+        state.camMode = 'handsfree';
+        $('tabHandsFree').classList.add('active');
+        $('tabFocus').classList.remove('active');
+        $('camWrap').classList.add('handsfree');
+        $('focusOverlay').classList.add('hidden');
+        $('zoomRow').classList.add('hidden');
+      });
+      $('tabFocus').addEventListener('click', () => {
+        state.camMode = 'focus';
+        $('tabFocus').classList.add('active');
+        $('tabHandsFree').classList.remove('active');
+        $('camWrap').classList.remove('handsfree');
+        if (mediaStream) {
+          $('focusOverlay').classList.remove('hidden');
+          $('zoomRow').classList.remove('hidden');
+        }
+      });
+
+      $('btnStartCam').addEventListener('click', () => mediaStream ? stopCamera() : startCamera());
+      $('btnPauseCam').addEventListener('click', () => {
+        camPaused = !camPaused;
+        $('btnPauseCam').textContent = camPaused ? '▶️ चालू करें' : '⏸️ रोकें';
+        $('camStatusChip').textContent = camPaused ? '⏸️ रुका हुआ' : '⚡ स्कैनर चालू';
+      });
+      $('btnScanNow').addEventListener('click', () => captureAndScan(false));
+
+      $('btnTorch').addEventListener('click', async () => {
+        if (!videoTrack) return;
+        try {
+          torchOn = !torchOn;
+          await videoTrack.applyConstraints({ advanced: [{ torch: torchOn }] });
+          $('btnTorch').textContent = torchOn ? '🔦 फ्लैश ON' : '🔦 फ्लैश';
+        } catch (e) { showToast('इस फोन में फ्लैश सपोर्ट नहीं है'); }
+      });
+
+      $('zoomSlider').addEventListener('input', async (e) => {
+        const z = Number(e.target.value);
+        $('zoomVal').textContent = `${z.toFixed(1)}x`;
+        if (videoTrack) {
+          try { await videoTrack.applyConstraints({ advanced: [{ zoom: z }] }); } catch (err) {}
+        }
+      });
+
+      $('galleryInput').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const img = new Image();
+        img.onload = () => scanSourceElement(img, false);
+        img.src = URL.createObjectURL(f);
+        e.target.value = '';
+      });
+
+      $('btnCloseOcrPreview').addEventListener('click', () => $('ocrPreviewBox').classList.add('hidden'));
+      $('btnSearchOcrText').addEventListener('click', () => searchQuery($('ocrDetectedInput').value, 'both'));
+
+      // Backup Search & Voice
+      document.querySelectorAll('.search-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.searchMode = btn.dataset.mode;
+          document.querySelectorAll('.search-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      $('btnManualSearch').addEventListener('click', () => {
+        if (searchQuery($('manualInput').value)) $('manualInput').value = '';
+      });
+      $('manualInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') $('btnManualSearch').click();
+      });
+
+      $('btnVoiceSearch').addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { showToast('इस ब्राउज़र में वॉइस सर्च उपलब्ध नहीं है'); return; }
+        const rec = new SR();
+        rec.lang = 'hi-IN';
+        rec.onresult = (ev) => {
+          const text = ev.results[0][0].transcript;
+          $('manualInput').value = cleanDigits(text);
+          searchQuery($('manualInput').value);
+        };
+        rec.onerror = () => showToast('आवाज़ साफ़ नहीं सुनाई दी');
+        rec.start();
+        showToast('🎤 नंबर बोलिए...');
+      });
+
+      // Result Card Actions
+      document.querySelectorAll('#resCondRow .cond-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = state.rows.find((x) => x.id === $('resultCard').dataset.rowId);
+          if (!r) return;
+          r.condition = btn.dataset.cond;
+          saveDB();
+          renderResultCard(r, $('resultCard').classList.contains('duplicate'));
+          renderStatsAndList();
+        });
+      });
+
+      $('btnEditResult').addEventListener('click', () => openEditModal($('resultCard').dataset.rowId));
+
+      $('btnUndoLast').addEventListener('click', () => {
+        const r = state.rows.find((x) => x.id === state.lastScannedId);
+        if (!r || r.status !== 'done') { showToast('हटाने के लिए कोई पिछला स्कैन नहीं है'); return; }
+        r.status = 'pending';
+        r.newSeq = null;
+        r.boxNo = null;
+        r.scanTime = null;
+        state.nextSeq = state.rows.reduce((m, x) => Math.max(m, x.newSeq || 0), 0) + 1;
+        state.lastScannedId = null;
+        $('resultCard').classList.add('hidden');
+        saveDB();
+        renderStatsAndList();
+        showToast('↩️ पिछला स्कैन हटा दिया गया');
+      });
+
+      // Exports
+      $('btnExportDiscomXlsx').addEventListener('click', exportDiscomXlsx);
+      $('btnExportDiscomCsv').addEventListener('click', exportDiscomCsv);
+      $('btnExportOfficeXlsx').addEventListener('click', exportOfficeXlsx);
+      $('btnShareWhatsApp').addEventListener('click', shareWhatsApp);
+
+      // List Filters & Pagination
+      document.querySelectorAll('.list-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.listFilter = btn.dataset.filter;
+          state.currentPage = 1;
+          document.querySelectorAll('.list-filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderStatsAndList();
+        });
+      });
+      $('listSearchInput').addEventListener('input', (e) => {
+        state.listSearch = e.target.value;
+        state.currentPage = 1;
+        renderStatsAndList();
+      });
+      $('btnPrevPage').addEventListener('click', () => { if (state.currentPage > 1) { state.currentPage--; renderStatsAndList(); } });
+      $('btnNextPage').addEventListener('click', () => { state.currentPage++; renderStatsAndList(); });
+      $('selectPageRange').addEventListener('change', (e) => { state.currentPage = Number(e.target.value) || 1; renderStatsAndList(); });
+
+      $('meterListContainer').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit]');
+        if (editBtn) { openEditModal(editBtn.dataset.edit); return; }
+        const togBtn = e.target.closest('[data-toggle]');
+        if (togBtn) {
+          const r = state.rows.find((x) => x.id === togBtn.dataset.toggle);
+          if (!r) return;
+          if (r.status === 'done') {
+            r.status = 'pending'; r.newSeq = null; r.boxNo = null;
+            state.nextSeq = state.rows.reduce((m, x) => Math.max(m, x.newSeq || 0), 0) + 1;
+            saveDB(); renderStatsAndList();
+          } else {
+            handleMatch(r, 'मैन्युअल मार्क');
+          }
+        }
+      });
+
+      // Edit Modal Save
+      $('btnSaveEdit').addEventListener('click', () => {
+        const r = state.rows.find((x) => x.id === editingRowId);
+        if (!r) return;
+        const ns = Number($('edNewSeq').value);
+        if (ns > 0) { r.newSeq = ns; r.status = 'done'; }
+        r.boxNo = Number($('edBox').value) || state.currentBox;
+        r.condition = $('edCond').value;
+        if (state.meterCol !== '__NONE__') r.data[state.meterCol] = $('edMeterNo').value.trim();
+        if (state.knoCol !== '__NONE__') r.data[state.knoCol] = $('edKno').value.trim();
+        if (state.nameCol !== '__NONE__') r.data[state.nameCol] = $('edName').value.trim();
+        if (state.remarkCol !== '__NONE__') r.data[state.remarkCol] = $('edRemark').value.trim();
+        state.nextSeq = state.rows.reduce((m, x) => Math.max(m, x.newSeq || 0), 0) + 1;
+        rebuildIndex();
+        saveDB();
+        $('editModal').classList.add('hidden');
+        renderStatsAndList();
+        showToast('✅ बदलाव सेव हो गए!');
+      });
+
+      // Column Settings Modal
+      $('btnOpenCols').addEventListener('click', () => {
+        if (!state.headers.length) { showToast('पहले कोई Excel/CSV फाइल लोड करें'); return; }
+        const names = Object.keys(state.sheets);
+        $('sheetSelectGroup').classList.toggle('hidden', names.length <= 1);
+        $('selSheet').innerHTML = names.map((n) => `<option value="${escapeHtml(n)}" ${n === state.activeSheet ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
+        const cur = state.sheets[state.activeSheet] || {};
+        const prev = cur.previewRows || [state.headers];
+        $('selHeaderRow').innerHTML = prev.map((r, i) => `<option value="${i}" ${i === (cur.headerIdx || 0) ? 'selected' : ''}>रो #${i + 1}: ${escapeHtml((r || []).slice(0, 3).join(', ').slice(0, 36))}</option>`).join('');
+        populateColModal(state.headers, state);
+        $('colModal').classList.remove('hidden');
+      });
+
+      $('selHeaderRow').addEventListener('change', (e) => {
+        const cur = state.sheets[state.activeSheet];
+        if (!cur || !cur.rawAoa) return;
+        const p = parseAoa(cur.rawAoa, Number(e.target.value) || 0);
+        populateColModal(p.headers, autoDetectCols(p.headers));
+      });
+
+      $('btnSaveCols').addEventListener('click', () => {
+        const targetSheet = $('selSheet').value;
+        if (targetSheet && targetSheet !== state.activeSheet && state.sheets[targetSheet]) {
+          activateSheet(targetSheet, false);
+        }
+        const cur = state.sheets[state.activeSheet];
+        const hIdx = Number($('selHeaderRow').value) || 0;
+        if (cur && cur.rawAoa && hIdx !== (cur.headerIdx || 0)) {
+          const p = parseAoa(cur.rawAoa, hIdx);
+          cur.headerIdx = hIdx; cur.headers = p.headers; cur.rows = p.rows;
+          state.headers = p.headers; state.rows = p.rows; state.nextSeq = 1;
+        }
+        state.srCol = $('selSrCol').value;
+        state.meterCol = $('selMeterCol').value;
+        state.actualMeterCol = $('selActualMeterCol').value;
+        state.knoCol = $('selKnoCol').value;
+        state.acCol = $('selAcCol').value;
+        state.nameCol = $('selNameCol').value;
+        state.remarkCol = $('selRemarkCol').value;
+        rebuildIndex();
+        saveDB();
+        $('colModal').classList.add('hidden');
+        renderAll();
+        showToast('✅ कॉलम सेटिंग्स सेव हो गईं!');
+      });
+
+      // AI Settings Modal
+      $('btnOpenAi').addEventListener('click', () => {
+        $('geminiKeyInput').value = state.geminiKey;
+        $('aiTestMsg').textContent = '';
+        $('aiModal').classList.remove('hidden');
+      });
+
+      $('btnTestAi').addEventListener('click', async () => {
+        const key = $('geminiKeyInput').value.trim();
+        if (!key) { $('aiTestMsg').textContent = '⚠️ पहले API Key पेस्ट करें'; return; }
+        $('aiTestMsg').textContent = '⏳ Gemini 2.5 Flash टेस्ट हो रहा है...';
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
+          });
+          if (res.ok) {
+            $('aiTestMsg').style.color = '#059669';
+            $('aiTestMsg').textContent = '✅ API Key बिल्कुल सही काम कर रही है!';
+          } else {
+            $('aiTestMsg').style.color = '#dc2626';
+            $('aiTestMsg').textContent = `❌ गलत Key या एरर (HTTP ${res.status})`;
+          }
+        } catch (e) {
+          $('aiTestMsg').style.color = '#dc2626';
+          $('aiTestMsg').textContent = '❌ नेटवर्क एरर — इंटरनेट चेक करें';
+        }
+      });
+
+      $('btnSaveAi').addEventListener('click', () => {
+        state.geminiKey = $('geminiKeyInput').value.trim();
+        localStorage.setItem('oms_gemini_key', state.geminiKey);
+        $('aiModal').classList.add('hidden');
+        updateEngineUI();
+        showToast(state.geminiKey ? '✅ Gemini AI चालू हो गया!' : 'AI Key हटाई गई');
+      });
+
+      $('btnClearAi').addEventListener('click', () => {
+        state.geminiKey = '';
+        localStorage.removeItem('oms_gemini_key');
+        $('geminiKeyInput').value = '';
+        $('aiModal').classList.add('hidden');
+        updateEngineUI();
+        showToast('🗑️ AI Key हटा दी गई');
+      });
+
+      // Close Modals
+      document.querySelectorAll('[data-close]').forEach((b) => {
+        b.addEventListener('click', () => $(b.dataset.close).classList.add('hidden'));
+      });
+
+      // ============================================================
+      // 12. BOOT APPLICATION
+      // ============================================================
+      initBarcodeDetector();
+      loadDB().then(() => {
+        renderAll();
+        initOcrWorker();
+      });
+    })();
+  </script>
+</body>
+</html>
