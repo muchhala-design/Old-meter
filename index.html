@@ -3,35 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ओल्ड मीटर स्कैनर Pro (DISCOM Sorter v5.4)</title>
+  <title>ओल्ड मीटर स्कैनर Pro (DISCOM Sorter v5.6 - Auto Vision)</title>
   <style>
     /* ============================================================
-       100% SELF-CONTAINED MODERN MOBILE-FIRST CSS (NO CDN REQUIRED)
+       DARK-THEMED, FIELD-READY MOBILE-FIRST CSS (ZERO CDN REQUIRED)
        ============================================================ */
     :root {
-      --bg-body: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-header: #0f172a;
-      --bg-dark: #1e293b;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-light: #94a3b8;
-      --border: #e2e8f0;
-      --emerald: #059669;
-      --emerald-bg: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --blue: #2563eb;
-      --blue-bg: #eff6ff;
-      --blue-border: #bfdbfe;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --red: #dc2626;
-      --red-bg: #fef2f2;
-      --red-border: #fecaca;
+      --bg-body: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --bg-input: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #263248;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.15);
+      --amber: #f59e0b;
+      --amber-bright: #fde047;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
       --radius: 14px;
       --radius-sm: 10px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -49,21 +46,19 @@
       overflow-x: hidden;
     }
 
-    button, input, select {
-      font-family: inherit;
-    }
-
+    button, input, select { font-family: inherit; }
     .hidden { display: none !important; }
 
-    /* Top Header */
+    /* Top Sticky Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg-header);
-      color: #ffffff;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
       padding: 10px 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
 
     .header-inner {
@@ -98,7 +93,7 @@
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
       margin: 0;
       letter-spacing: -0.2px;
@@ -107,11 +102,11 @@
     .version-tag {
       display: inline-block;
       font-size: 10px;
-      font-weight: 800;
-      background: rgba(16, 185, 129, 0.2);
+      font-weight: 900;
+      background: rgba(16, 185, 129, 0.22);
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 1px 6px;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 1px 7px;
       border-radius: 99px;
       margin-left: 4px;
       vertical-align: middle;
@@ -125,29 +120,28 @@
     }
 
     .hdr-btn {
-      background: #1e293b;
+      background: var(--bg-elevated);
       color: #f8fafc;
       border: 1px solid #334155;
       border-radius: 9px;
-      padding: 6px 10px;
+      padding: 7px 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background 0.15s;
     }
 
     .hdr-btn:active { transform: scale(0.96); }
-    .hdr-btn.ai-on { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; }
-    .hdr-btn.voice-off { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+    .hdr-btn.ai-on { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #6ee7b7; }
+    .hdr-btn.voice-off { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #fca5a5; }
 
     .engine-pill {
       margin-top: 8px;
       width: 100%;
       text-align: left;
-      background: #1e293b;
+      background: var(--bg-elevated);
       border: 1px solid #334155;
       border-radius: 9px;
       padding: 6px 10px;
@@ -181,7 +175,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 48px;
+      padding-bottom: 52px;
     }
 
     /* Card */
@@ -215,7 +209,7 @@
     .btn {
       border: none;
       border-radius: var(--radius-sm);
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
@@ -227,14 +221,14 @@
     }
 
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--emerald); color: #ffffff; }
-    .btn-blue { background: var(--blue); color: #ffffff; }
-    .btn-dark { background: var(--bg-header); color: #ffffff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--emerald-dark); color: #ffffff; }
+    .btn-blue { background: #2563eb; color: #ffffff; }
+    .btn-dark { background: var(--bg-elevated); color: #f8fafc; border: 1px solid #334155; }
     .btn-amber { background: #f59e0b; color: #0f172a; }
-    .btn-red { background: var(--red); color: #ffffff; }
-    .btn-outline { background: #ffffff; color: var(--text-main); border: 1.5px solid #cbd5e1; }
-    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-red { background: #dc2626; color: #ffffff; }
+    .btn-outline { background: transparent; color: #e2e8f0; border: 1.5px solid #475569; }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
     /* Badges */
@@ -247,16 +241,16 @@
       font-size: 11px;
       font-weight: 800;
     }
-    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
-    .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
-    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
-    .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
-    .badge-gray { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .badge-emerald { background: var(--emerald-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-blue { background: var(--blue-bg); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-amber { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-red { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-gray { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
 
     /* Upload Zone */
     .upload-box {
       border: 2px dashed #10b981;
-      background: #ecfdf5;
+      background: rgba(16, 185, 129, 0.08);
       border-radius: var(--radius);
       padding: 18px 12px;
       text-align: center;
@@ -264,12 +258,12 @@
       display: block;
       margin-bottom: 10px;
     }
-
     .upload-box input { display: none; }
 
     /* Box Tracker Bar */
     .box-bar {
-      background: #0f172a;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
       color: #ffffff;
       border-radius: var(--radius);
       padding: 10px 12px;
@@ -284,8 +278,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
+      color: #fde047;
     }
 
     .box-controls {
@@ -296,11 +291,11 @@
     }
 
     .box-select {
-      background: #1e293b;
+      background: #0f172a;
       color: #ffffff;
       border: 1px solid #475569;
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 7px 8px;
       font-size: 12px;
       font-weight: 700;
     }
@@ -308,7 +303,8 @@
     /* Segmented Tabs */
     .tabs {
       display: flex;
-      background: #e2e8f0;
+      background: #0f172a;
+      border: 1px solid var(--border);
       padding: 4px;
       border-radius: 11px;
       gap: 4px;
@@ -318,8 +314,8 @@
       flex: 1;
       border: none;
       background: transparent;
-      color: #475569;
-      padding: 8px 6px;
+      color: #94a3b8;
+      padding: 9px 6px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 800;
@@ -327,9 +323,9 @@
     }
 
     .tab-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      background: #10b981;
+      color: #022c22;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
     }
 
     /* Camera Viewport */
@@ -337,23 +333,125 @@
       position: relative;
       width: 100%;
       background: #020617;
+      border: 1px solid #334155;
       border-radius: 12px;
       overflow: hidden;
-      min-height: 230px;
+      min-height: 250px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-top: 10px;
     }
 
-    .cam-wrap.handsfree { min-height: 290px; }
+    .cam-wrap.handsfree { min-height: 300px; }
 
     #camVideo {
       width: 100%;
       height: 100%;
-      max-height: 360px;
+      max-height: 370px;
       object-fit: cover;
       display: block;
+      transition: filter 0.25s ease;
+    }
+
+    #camVideo.filter-night {
+      filter: brightness(1.75) contrast(1.35) saturate(0.85);
+    }
+
+    #camVideo.filter-antiglare {
+      filter: brightness(0.85) contrast(1.5) saturate(0.3);
+    }
+
+    /* Floating Status Pills Inside Camera */
+    .cam-top-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .cam-status-chip {
+      background: rgba(15, 23, 42, 0.84);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 99px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .auto-vision-pill {
+      background: rgba(15, 23, 42, 0.88);
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    /* 4-Button Vision Mode Pill Bar inside Camera */
+    .vision-hud {
+      position: absolute;
+      bottom: 8px;
+      left: 6px;
+      right: 6px;
+      z-index: 7;
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .vision-chip {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      padding: 6px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.15s ease;
+    }
+
+    .vision-chip.active {
+      background: #10b981;
+      color: #022c22;
+      border-color: #a7f3d0;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Live Match Overlay Banner on Camera */
+    .cam-match-banner {
+      position: absolute;
+      top: 40px;
+      left: 8px;
+      right: 8px;
+      z-index: 9;
+      background: rgba(5, 150, 105, 0.96);
+      color: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .cam-match-banner.dup {
+      background: rgba(220, 38, 38, 0.96);
+      border-color: #fecaca;
     }
 
     .cam-placeholder {
@@ -371,12 +469,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.32);
     }
 
     .focus-box {
-      width: 82%;
-      height: 70px;
+      width: 84%;
+      height: 76px;
       border: 3px solid #10b981;
       border-radius: 10px;
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42);
@@ -397,19 +495,6 @@
       white-space: nowrap;
     }
 
-    .cam-status-chip {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #6ee7b7;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-
     .cam-controls {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -422,7 +507,7 @@
       align-items: center;
       gap: 8px;
       margin-top: 8px;
-      background: #f8fafc;
+      background: var(--bg-input);
       border: 1px solid var(--border);
       padding: 7px 10px;
       border-radius: 10px;
@@ -435,8 +520,8 @@
     /* OCR Preview Box */
     .ocr-preview {
       margin-top: 10px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--bg-input);
+      border: 1px solid #334155;
       border-radius: 10px;
       padding: 10px;
     }
@@ -444,7 +529,7 @@
     .ocr-preview-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -452,7 +537,7 @@
       height: 44px;
       max-width: 150px;
       border-radius: 6px;
-      border: 1px solid #94a3b8;
+      border: 1px solid #475569;
       background: #000;
       object-fit: contain;
     }
@@ -467,32 +552,30 @@
     .text-input, .select-input {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #334155;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
-      background: #ffffff;
+      background: var(--bg-input);
       outline: none;
     }
 
-    .text-input:focus, .select-input:focus {
-      border-color: var(--emerald);
-    }
+    .text-input:focus, .select-input:focus { border-color: var(--emerald); }
 
     /* Big Result Card */
     .result-card {
       border: 2px solid var(--emerald);
-      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, var(--bg-card) 45%);
     }
 
     .result-card.duplicate {
       border-color: var(--red);
-      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 42%);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, var(--bg-card) 45%);
     }
 
     .dup-banner {
-      background: var(--red);
+      background: #dc2626;
       color: #ffffff;
       padding: 8px 12px;
       border-radius: 9px;
@@ -509,24 +592,61 @@
       gap: 10px;
       flex-wrap: wrap;
       padding-bottom: 10px;
-      border-bottom: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #334155;
     }
 
     .big-seq {
       font-size: 38px;
       font-weight: 900;
-      color: var(--emerald);
+      color: #34d399;
       line-height: 1;
     }
 
-    .result-card.duplicate .big-seq { color: var(--red); }
+    .result-card.duplicate .big-seq { color: #f87171; }
 
     .old-seq-box {
-      background: #0f172a;
+      background: var(--bg-elevated);
+      border: 1px solid #334155;
       color: #ffffff;
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 10px;
       text-align: center;
+    }
+
+    /* Prominent High-Contrast Old Meter Number Box */
+    .meter-highlight-box {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #422006, #1c1917);
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+    }
+
+    .meter-highlight-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fcd34d;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .meter-highlight-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fde047;
+      letter-spacing: 1px;
+      word-break: break-all;
+      line-height: 1.15;
+    }
+
+    .meter-actual-sub {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #93c5fd;
     }
 
     .meta-grid {
@@ -538,9 +658,9 @@
     }
 
     .meta-item {
-      background: #f8fafc;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      padding: 7px 9px;
+      padding: 8px 10px;
       border-radius: 8px;
     }
 
@@ -552,8 +672,9 @@
     }
 
     .meta-item strong {
-      font-size: 13px;
-      word-break: break-all;
+      font-size: 13.5px;
+      word-break: break-word;
+      color: #f8fafc;
     }
 
     .cond-row {
@@ -566,8 +687,9 @@
     .cond-btn {
       padding: 8px 4px;
       border-radius: 8px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
+      border: 1.5px solid #334155;
+      background: var(--bg-input);
+      color: #cbd5e1;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -575,9 +697,9 @@
     }
 
     .cond-btn.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+      background: #10b981;
+      color: #022c22;
+      border-color: #6ee7b7;
     }
 
     /* Stats Grid */
@@ -588,24 +710,15 @@
     }
 
     .stat-box {
-      background: #f8fafc;
+      background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 6px;
       text-align: center;
     }
 
-    .stat-num {
-      font-size: 20px;
-      font-weight: 900;
-      display: block;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .stat-num { font-size: 20px; font-weight: 900; display: block; }
+    .stat-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
 
     .export-grid {
       display: grid;
@@ -614,13 +727,13 @@
       margin-top: 10px;
     }
 
-    /* List Table/Cards */
+    /* List Items */
     .meter-row {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
       margin-bottom: 8px;
-      background: #ffffff;
+      background: var(--bg-input);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -628,15 +741,11 @@
     }
 
     .meter-row.done {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
-    .meter-row-info {
-      min-width: 0;
-      flex: 1;
-    }
-
+    .meter-row-info { min-width: 0; flex: 1; }
     .meter-row-title {
       font-size: 13.5px;
       font-weight: 800;
@@ -645,20 +754,13 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-
     .meter-row-sub {
       font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 3px;
       word-break: break-word;
     }
-
-    .meter-row-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .meter-row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .pagination-bar {
       display: flex;
@@ -673,7 +775,7 @@
     .fuzzy-box {
       margin-top: 10px;
       background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
+      border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 10px;
       padding: 10px;
     }
@@ -682,8 +784,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #ffffff;
-      border: 1px solid #fde68a;
+      background: var(--bg-card);
+      border: 1px solid #334155;
       border-radius: 8px;
       padding: 8px 10px;
       margin-top: 6px;
@@ -695,7 +797,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -703,14 +806,15 @@
     }
 
     .modal-box {
-      background: #ffffff;
+      background: var(--bg-card);
+      border: 1px solid #334155;
       border-radius: 16px;
       width: 100%;
       max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
     }
 
     .modal-header {
@@ -722,27 +826,21 @@
       margin-bottom: 12px;
     }
 
-    .modal-header h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-    }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; }
 
     .close-btn {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: none;
-      background: #f1f5f9;
+      border: 1px solid #334155;
+      background: var(--bg-elevated);
+      color: #f8fafc;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .form-group {
-      margin-bottom: 10px;
-    }
-
+    .form-group { margin-bottom: 10px; }
     .form-group label {
       display: block;
       font-size: 12px;
@@ -750,30 +848,24 @@
       color: var(--text-muted);
       margin-bottom: 4px;
     }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    /* Toast Notification */
+    /* Toast */
     #toastBox {
       position: fixed;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 80;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
+      background: #10b981;
+      color: #022c22;
+      padding: 10px 18px;
       border-radius: 99px;
       font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      font-weight: 800;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
       max-width: 92vw;
       text-align: center;
-      transition: opacity 0.2s;
     }
 
     @media (max-width: 480px) {
@@ -785,15 +877,13 @@
 </head>
 <body>
 
-  <!-- ===================== 1. TOP APP HEADER & STATUS BAR ===================== -->
+  <!-- ===================== 1. TOP APP HEADER ===================== -->
   <header class="app-header">
     <div class="header-inner">
       <div class="header-top">
         <div class="brand">
           <div class="brand-icon">⚡</div>
-          <div>
-            <h1 class="brand-title">ओल्ड मीटर स्कैनर Pro <span class="version-tag">v5.4</span></h1>
-          </div>
+          <h1 class="brand-title">ओल्ड मीटर स्कैनर Pro <span class="version-tag">v5.6</span></h1>
         </div>
         <div class="header-actions">
           <button id="btnOpenAi" class="hdr-btn" type="button">🤖 AI सेटिंग्स</button>
@@ -801,7 +891,7 @@
           <button id="btnToggleVoice" class="hdr-btn" type="button">🔊 आवाज़ ऑन</button>
         </div>
       </div>
-      <button id="engineStatusPill" class="engine-pill warn" type="button" title="रीट्राई या AI सेटिंग्स खोलने के लिए टैप करें">
+      <button id="engineStatusPill" class="engine-pill warn" type="button">
         <span id="engineStatusText">⚡ इंजन चेक हो रहा है...</span>
         <span id="engineRetryHint"></span>
       </button>
@@ -810,21 +900,21 @@
 
   <main class="container">
 
-    <!-- ===================== 2. UNIVERSAL EXCEL / CSV UPLOAD ===================== -->
+    <!-- ===================== 2. EXCEL / CSV UPLOAD ===================== -->
     <section id="uploadCard" class="card">
       <div class="card-title">
         <span>📂 Excel / CSV फाइल अपलोड करें</span>
         <span id="datasetBadge" class="badge badge-gray">कोई फाइल नहीं</span>
       </div>
       <p class="sub-text" style="margin-bottom: 10px;">
-        कोई भी फाइल (5, 10, 16, 20, 30+ कॉलम) — 20,000+ मीटर बिना कटौती के लोड व सेव होंगे।
+        कोई भी फाइल (5, 10, 16, 20, 30+ कॉलम) — 20,000+ मीटर बिना लैग के लोड व सेव होंगे।
       </p>
 
       <label class="upload-box">
         <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" />
         <div style="font-size: 26px; margin-bottom: 4px;">📄</div>
-        <div style="font-size: 14px; font-weight: 800; color: #065f46;">यहाँ टैप करके Excel / CSV चुनें</div>
-        <div style="font-size: 11.5px; color: #047857; margin-top: 2px;">.xlsx, .xls या .csv • सभी मूल कॉलम सुरक्षित</div>
+        <div style="font-size: 14px; font-weight: 800; color: #6ee7b7;">यहाँ टैप करके Excel / CSV चुनें</div>
+        <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;">.xlsx, .xls या .csv • सभी मूल कॉलम सुरक्षित</div>
       </label>
 
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -833,30 +923,30 @@
       </div>
     </section>
 
-    <!-- ===================== WORKSPACE (SHOWN AFTER DATA LOAD) ===================== -->
+    <!-- ===================== WORKSPACE ===================== -->
     <div id="workspace" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
 
-      <!-- 3. BOX / CARTON TRACKER BAR -->
+      <!-- 3. BOX / CARTON TRACKER -->
       <section class="box-bar">
         <div class="box-info">
           <span id="boxCounterLabel">📦 Box-1 (0 / 50)</span>
         </div>
         <div class="box-controls">
           <select id="selectBoxMode" class="box-select" aria-label="कार्टन लिमिट">
-            <option value="50" selected>ऑटो: 50 / कार्टन</option>
-            <option value="25">ऑटो: 25 / कार्टन</option>
-            <option value="100">ऑटो: 100 / कार्टन</option>
+            <option value="50" selected>ऑटो: 50 / बॉक्स</option>
+            <option value="25">ऑटो: 25 / बॉक्स</option>
+            <option value="100">ऑटो: 100 / बॉक्स</option>
             <option value="0">मैन्युअल बॉक्स</option>
           </select>
           <button id="btnNewBox" class="btn btn-amber btn-sm" type="button">+ नया बॉक्स</button>
         </div>
       </section>
 
-      <!-- 4. DUAL-MODE SCANNER CARD -->
+      <!-- 4. DUAL-MODE ULTRA-FAST SCANNER WITH AUTO VISION -->
       <section class="card">
         <div class="tabs">
-          <button id="tabHandsFree" class="tab-btn active" type="button">🙌 हैंड्स-फ्री (बड़ा कैमरा)</button>
-          <button id="tabFocus" class="tab-btn" type="button">🎯 फोकस मोड (स्क्रैच/नीले मीटर)</button>
+          <button id="tabHandsFree" class="tab-btn active" type="button">🎥 हैंड्स-फ्री मोड</button>
+          <button id="tabFocus" class="tab-btn" type="button">🎯 फोकस मोड</button>
         </div>
 
         <div id="camWrap" class="cam-wrap handsfree">
@@ -864,18 +954,35 @@
           <div id="camPlaceholder" class="cam-placeholder">
             📷 कैमरा बंद है<br />नीचे <strong>"कैमरा चालू करें"</strong> दबाएँ या फोटो अपलोड करें
           </div>
+
           <div id="focusOverlay" class="focus-overlay hidden">
             <div class="focus-box">
-              <div class="focus-label">सीरियल नंबर यहाँ रखें</div>
+              <div class="focus-label">सीरियल नंबर यहाँ रखें (ऑटो-स्कैन)</div>
             </div>
           </div>
-          <div id="camStatusChip" class="cam-status-chip hidden">⚡ स्कैनर चालू</div>
+
+          <!-- Top HUD: Scan Status + Live Auto Vision Pill -->
+          <div id="camTopHud" class="cam-top-hud hidden">
+            <div id="camStatusChip" class="cam-status-chip">⚡ अल्ट्रा-फास्ट स्कैनर</div>
+            <div id="autoVisionPill" class="auto-vision-pill">🤖 ऑटो: ☀️ नॉर्मल</div>
+          </div>
+
+          <!-- Live Match Overlay Banner -->
+          <div id="camMatchBanner" class="cam-match-banner hidden"></div>
+
+          <!-- 4-Button Vision Mode Pill Bar (🤖 ऑटो selected by default) -->
+          <div id="visionHud" class="vision-hud hidden">
+            <button class="vision-chip active" data-vision="auto" type="button">🤖 ऑटो</button>
+            <button class="vision-chip" data-vision="normal" type="button">☀️ नॉर्मल</button>
+            <button class="vision-chip" data-vision="night" type="button">🌙 नाइट विज़न</button>
+            <button class="vision-chip" data-vision="antiglare" type="button">🛡️ एंटी-ग्लेयर</button>
+          </div>
         </div>
 
         <div class="cam-controls">
           <button id="btnStartCam" class="btn btn-primary" type="button">📷 कैमरा चालू करें</button>
           <button id="btnPauseCam" class="btn btn-amber hidden" type="button">⏸️ रोकें</button>
-          <button id="btnScanNow" class="btn btn-blue" type="button">📸 स्कैन करें</button>
+          <button id="btnScanNow" class="btn btn-blue" type="button">📸 तुरंत स्कैन</button>
           <label class="btn btn-outline" style="margin: 0;">
             🖼️ फोटो/गैलरी
             <input id="galleryInput" type="file" accept="image/*" style="display: none;" />
@@ -890,9 +997,9 @@
 
         <!-- OCR Preview & 1-Tap Edit -->
         <div id="ocrPreviewBox" class="ocr-preview hidden">
-          <div style="font-size: 11.5px; font-weight: 800; color: #334155; margin-bottom: 6px; display: flex; justify-content: space-between;">
-            <span id="ocrPreviewTitle">🔍 पढ़ा गया नंबर (एडिट करके खोजें):</span>
-            <button id="btnCloseOcrPreview" type="button" style="border:none;background:none;cursor:pointer;font-weight:800;color:#64748b;">✕</button>
+          <div style="font-size: 11.5px; font-weight: 800; color: #94a3b8; margin-bottom: 6px; display: flex; justify-content: space-between;">
+            <span>🔍 पढ़ा गया नंबर (एडिट करके खोजें):</span>
+            <button id="btnCloseOcrPreview" type="button" style="border:none;background:none;cursor:pointer;font-weight:800;color:#94a3b8;">✕</button>
           </div>
           <div class="ocr-preview-row">
             <img id="ocrThumb" alt="Processed crop" />
@@ -902,11 +1009,9 @@
         </div>
       </section>
 
-      <!-- 5. FAST BACKUP SEARCH (DUAL METER + DUAL ACCOUNT + VOICE) -->
+      <!-- 5. FAST BACKUP SEARCH -->
       <section class="card">
-        <div class="card-title">
-          <span>🔎 तेज़ सर्च (आखिरी 4–5 अंक या बोलकर)</span>
-        </div>
+        <div class="card-title"><span>🔎 तेज़ सर्च (आखिरी 4–5 अंक या बोलकर)</span></div>
         <div class="tabs" style="margin-bottom: 8px;">
           <button class="tab-btn search-mode-btn active" data-mode="both" type="button">दोनों (मीटर/K.No.)</button>
           <button class="tab-btn search-mode-btn" data-mode="meter" type="button">मीटर नंबर</button>
@@ -917,25 +1022,23 @@
           <button id="btnVoiceSearch" class="btn btn-dark" type="button" title="बोलकर खोजें">🎤</button>
           <button id="btnManualSearch" class="btn btn-primary" type="button">खोजें</button>
         </div>
-
-        <!-- Fuzzy Match Suggestions -->
         <div id="fuzzyBox" class="fuzzy-box hidden">
-          <div style="font-size: 12px; font-weight: 800; color: #92400e;">💡 संभावित मिलान (1 टैप में कन्फर्म करें):</div>
+          <div style="font-size: 12px; font-weight: 800; color: #fcd34d;">💡 संभावित मिलान (1 टैप में कन्फर्म करें):</div>
           <div id="fuzzyList"></div>
         </div>
       </section>
 
-      <!-- 6. BIG RESULT CARD -->
+      <!-- 6. BIG RESULT CARD (PROMINENT OLD METER NUMBER) -->
       <section id="resultCard" class="card result-card hidden">
         <div id="dupBanner" class="dup-banner hidden">⚠️ सावधान! यह मीटर पहले ही स्कैन हो चुका है!</div>
         <div class="seq-hero">
           <div>
-            <div style="font-size: 11.5px; font-weight: 800; color: #475569;">नया DISCOM क्रमांक</div>
+            <div style="font-size: 11.5px; font-weight: 800; color: #94a3b8;">नया DISCOM क्रमांक</div>
             <div id="resNewSeq" class="big-seq">#1</div>
           </div>
           <div class="old-seq-box">
             <div style="font-size: 10px; color: #94a3b8; font-weight: 700;">पुराना क्रमांक</div>
-            <div id="resOldSeq" style="font-size: 20px; font-weight: 900;">#1506</div>
+            <div id="resOldSeq" style="font-size: 20px; font-weight: 900;">#1</div>
           </div>
         </div>
 
@@ -944,10 +1047,16 @@
           <span id="resBoxBadge" class="badge badge-blue">📦 Box-1</span>
         </div>
 
+        <!-- Prominent Yellow/Amber Highlighted Old Meter Number Box -->
+        <div class="meter-highlight-box">
+          <span class="meter-highlight-label">⚡ ओल्ड मीटर नंबर (Old Meter No.)</span>
+          <div id="resMeterNo" class="meter-highlight-val">-</div>
+          <div id="resActualMeterSub" class="meter-actual-sub hidden"></div>
+        </div>
+
         <div class="meta-grid">
-          <div class="meta-item"><span>ओल्ड मीटर नंबर</span><strong id="resMeterNo">-</strong></div>
           <div class="meta-item"><span>K.No. / अकाउंट</span><strong id="resKno">-</strong></div>
-          <div class="meta-item" style="grid-column: span 2;"><span>उपभोक्ता नाम</span><strong id="resName">-</strong></div>
+          <div class="meta-item"><span>उपभोक्ता नाम</span><strong id="resName">-</strong></div>
         </div>
 
         <div class="cond-row" id="resCondRow">
@@ -967,26 +1076,26 @@
       <section class="card">
         <div class="card-title"><span>📊 गिनती और DISCOM रिपोर्ट</span></div>
         <div class="stats-grid">
-          <div class="stat-box"><span id="statTotal" class="stat-num" style="color:#0f172a;">0</span><span class="stat-lbl">कुल मीटर</span></div>
-          <div class="stat-box"><span id="statDone" class="stat-num" style="color:#059669;">0</span><span class="stat-lbl">स्कैन (Done)</span></div>
-          <div class="stat-box"><span id="statPending" class="stat-num" style="color:#d97706;">0</span><span class="stat-lbl">बाकी (Pending)</span></div>
-          <div class="stat-box"><span id="statExtra" class="stat-num" style="color:#dc2626;">0</span><span class="stat-lbl">एक्स्ट्रा</span></div>
+          <div class="stat-box"><span id="statTotal" class="stat-num" style="color:#f8fafc;">0</span><span class="stat-lbl">कुल मीटर</span></div>
+          <div class="stat-box"><span id="statDone" class="stat-num" style="color:#34d399;">0</span><span class="stat-lbl">स्कैन हुए</span></div>
+          <div class="stat-box"><span id="statPending" class="stat-num" style="color:#fbbf24;">0</span><span class="stat-lbl">बाकी</span></div>
+          <div class="stat-box"><span id="statExtra" class="stat-num" style="color:#f87171;">0</span><span class="stat-lbl">एक्स्ट्रा</span></div>
         </div>
 
         <label style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
-          <input id="chkBoxInRemark" type="checkbox" style="width: 17px; height: 17px; accent-color: #059669;" />
-          <span>REAMARK कॉलम में Box No. लिखें <span style="color:#64748b;">(डिफ़ॉल्ट बंद)</span></span>
+          <input id="chkBoxInRemark" type="checkbox" style="width: 17px; height: 17px; accent-color: #10b981;" />
+          <span>REMARK कॉलम में Box No. लिखें <span style="color:#94a3b8;">(वैकल्पिक)</span></span>
         </label>
 
         <div class="export-grid">
-          <button id="btnExportDiscomXlsx" class="btn btn-primary" type="button">📥 DISCOM Excel (.xlsx)</button>
-          <button id="btnExportDiscomCsv" class="btn btn-blue" type="button">📄 DISCOM CSV</button>
-          <button id="btnExportOfficeXlsx" class="btn btn-dark" type="button">📊 ऑफिस रिपोर्ट (.xlsx)</button>
+          <button id="btnExportOfficeXlsx" class="btn btn-primary" type="button">📊 ऑफिस रिपोर्ट (.xlsx)</button>
+          <button id="btnExportDiscomXlsx" class="btn btn-blue" type="button">📥 DISCOM Excel (.xlsx)</button>
+          <button id="btnExportDiscomCsv" class="btn btn-dark" type="button">📄 DISCOM CSV</button>
           <button id="btnShareWhatsApp" class="btn btn-outline" type="button">💬 WhatsApp रिपोर्ट</button>
         </div>
       </section>
 
-      <!-- 8. SMOOTH PAGINATED METER LIST -->
+      <!-- 8. PAGINATED METER LIST -->
       <section class="card">
         <div class="card-title">
           <span>📋 मीटर लिस्ट</span>
@@ -1036,7 +1145,7 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL 2: COLUMN & SHEET SETTINGS ===================== -->
+  <!-- ===================== MODAL 2: COLUMN SETTINGS ===================== -->
   <div id="colModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1133,25 +1242,28 @@
     </div>
   </div>
 
-  <!-- Hidden Processing Canvas & Toast -->
+  <!-- Hidden Processing & Auto-Vision Sampling Canvases -->
   <canvas id="procCanvas" class="hidden"></canvas>
+  <canvas id="motionCanvas" class="hidden" width="64" height="48"></canvas>
+  <canvas id="lightCanvas" class="hidden" width="64" height="48"></canvas>
   <div id="toastBox" class="hidden"></div>
 
-  <!-- External Libraries (Loaded Safely with Graceful Fallbacks) -->
+  <!-- External Libraries (CDN with Graceful Fallbacks) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="https://unpkg.com/@zxing/library@0.20.0/umd/index.min.js" defer></script>
 
   <script>
     (function () {
       'use strict';
 
       // ============================================================
-      // 1. CONSTANTS & STATE
+      // 1. CONSTANTS & APPLICATION STATE
       // ============================================================
       const DB_NAME = 'DiscomOldMeterSorter_v52';
       const STORE_NAME = 'datasets';
       const PAGE_SIZE = 100;
-      const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.0-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
+      const GEMINI_PRIORITY_MODELS = ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.0-flash', 'gemini-2.5-flash'];
       const NOISE_NUMBERS = new Set(['13779', '6400', '3200', '240', '530', '50', '2055', '2317', '1472', '2151', '100', '200']);
 
       const state = {
@@ -1174,38 +1286,50 @@
         remarkCol: '__NONE__',
         voiceOn: localStorage.getItem('oms_voice') !== '0',
         geminiKey: (localStorage.getItem('oms_gemini_key') || '').trim(),
-        geminiModel: (localStorage.getItem('oms_gemini_model') || 'gemini-3.8-flash').replace('gemini-2.0-flash', 'gemini-3.8-flash'),
-        camMode: 'handsfree', // 'handsfree' | 'focus'
-        searchMode: 'both',   // 'both' | 'meter' | 'account'
-        listFilter: 'all',    // 'all' | 'done' | 'pending' | 'extra'
+        geminiModel: (localStorage.getItem('oms_gemini_model') || 'gemini-flash-latest').replace('gemini-2.0-flash', 'gemini-flash-latest'),
+        camMode: 'handsfree',     // 'handsfree' | 'focus'
+        visionMode: 'auto',       // 'auto' | 'normal' | 'night' | 'antiglare' (DEFAULT: 'auto')
+        activeVision: 'normal',   // Effective filter currently applied: 'normal' | 'night' | 'antiglare'
+        searchMode: 'both',
+        listFilter: 'all',
         listSearch: '',
         currentPage: 1,
       };
 
-      // Lookup Maps for Instant Search on 20,000+ rows
       let exactMeterMap = new Map();
       let exactAccMap = new Map();
 
-      // Hardware / Vision Engine Runtime
+      // Hardware / Vision Runtime
       let barcodeDetector = null;
+      let zxingReader = null;
       let ocrWorker = null;
-      let ocrStatus = 'loading'; // 'loading' | 'ready' | 'failed'
+      let ocrStatus = 'loading';
       let mediaStream = null;
       let videoTrack = null;
       let torchOn = false;
       let camPaused = false;
       let scanBusy = false;
+      let barcodeBusy = false;
       let cooldownUntil = 0;
-      let scanLoopTimer = null;
+      const meterCooldownMap = new Map();
+      let barcodeLoopTimer = null;
+      let motionLoopTimer = null;
+      let autoVisionTimer = null;
+      let lastMotionFrame = null;
+      let stableSince = 0;
       let lastAiAutoAt = 0;
+      let camBannerTimer = null;
       let editingRowId = null;
       let audioCtx = null;
 
-      // DOM Helper
+      // Auto-Vision Hysteresis State (require 2 consecutive readings before switching)
+      let pendingAutoTarget = null;
+      let pendingAutoCount = 0;
+
       const $ = (id) => document.getElementById(id);
 
       // ============================================================
-      // 2. TOAST, SOUND & HINDI VOICE
+      // 2. TOAST, SOUND & HINDI SPEECH
       // ============================================================
       let toastTimer = null;
       function showToast(msg) {
@@ -1213,7 +1337,7 @@
         box.textContent = msg;
         box.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
       }
 
       function playBeep(type) {
@@ -1228,11 +1352,11 @@
             osc.frequency.setValueAtTime(320, audioCtx.currentTime);
             gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
             osc.start();
-            osc.stop(audioCtx.currentTime + 0.35);
+            osc.stop(audioCtx.currentTime + 0.32);
           } else {
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(920, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(960, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
             osc.start();
             osc.stop(audioCtx.currentTime + 0.14);
           }
@@ -1245,7 +1369,7 @@
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.lang = 'hi-IN';
-          u.rate = 1.05;
+          u.rate = 1.06;
           window.speechSynthesis.speak(u);
         } catch (e) {}
       }
@@ -1259,7 +1383,7 @@
       }
 
       // ============================================================
-      // 3. INDEXEDDB PERSISTENCE (20,000+ ROWS SAFE)
+      // 3. INDEXEDDB PERSISTENCE
       // ============================================================
       function openDB() {
         return new Promise((resolve, reject) => {
@@ -1325,17 +1449,17 @@
       }
 
       // ============================================================
-      // 4. HYBRID ENGINE STATUS (BARCODE + GEMINI AI + 12s OCR TIMEOUT)
+      // 4. HYBRID ENGINE STATUS (BARCODE + OCR + GEMINI AI)
       // ============================================================
       function updateEngineUI() {
-        const hasBarcode = !!barcodeDetector;
+        const hasBarcode = !!(barcodeDetector || zxingReader);
         const hasAi = !!state.geminiKey;
         const hasOcr = ocrStatus === 'ready';
 
         const layers = [];
         if (hasBarcode) layers.push('Barcode');
-        if (hasAi) layers.push('Gemini AI');
         if (hasOcr) layers.push('OCR');
+        if (hasAi) layers.push('Gemini AI');
 
         const pill = $('engineStatusPill');
         const txt = $('engineStatusText');
@@ -1353,7 +1477,7 @@
         } else {
           if (layers.length) {
             pill.className = 'engine-pill ready';
-            txt.textContent = `✅ इंजन तैयार (${layers.join(' + ')})`;
+            txt.textContent = `✅ हाइब्रिड इंजन तैयार (${layers.join(' + ')})`;
             hint.textContent = '↻ OCR रीट्राई';
           } else {
             pill.className = 'engine-pill warn';
@@ -1375,11 +1499,17 @@
       function initBarcodeDetector() {
         if ('BarcodeDetector' in window) {
           try {
-            barcodeDetector = new BarcodeDetector({ formats: ['code_128', 'code_39', 'ean_13', 'ean_8', 'itf', 'codabar', 'qr_code'] });
-          } catch (e) {
-            barcodeDetector = null;
-          }
+            barcodeDetector = new BarcodeDetector({
+              formats: ['code_128', 'code_39', 'ean_13', 'ean_8', 'itf', 'codabar', 'qr_code']
+            });
+          } catch (e) { barcodeDetector = null; }
         }
+        setTimeout(() => {
+          if (!barcodeDetector && window.ZXing && window.ZXing.BrowserMultiFormatReader) {
+            try { zxingReader = new window.ZXing.BrowserMultiFormatReader(); } catch (e) { zxingReader = null; }
+          }
+          updateEngineUI();
+        }, 800);
         updateEngineUI();
       }
 
@@ -1387,25 +1517,20 @@
         if (ocrStatus === 'ready' && ocrWorker) return;
         ocrStatus = 'loading';
         updateEngineUI();
-
         try {
-          // Wait briefly if deferred script is still finishing
           for (let i = 0; i < 10 && typeof window.Tesseract === 'undefined'; i++) {
             await new Promise((r) => setTimeout(r, 250));
           }
           if (typeof window.Tesseract === 'undefined') throw new Error('Tesseract missing');
-
           const createTask = (async () => {
             const w = await window.Tesseract.createWorker('eng');
             await w.setParameters({ tessedit_char_whitelist: '0123456789', tessedit_pageseg_mode: '7' });
             return w;
           })();
-
           const timeoutTask = new Promise((_, rej) => setTimeout(() => rej(new Error('12s OCR timeout')), 12000));
           ocrWorker = await Promise.race([createTask, timeoutTask]);
           ocrStatus = 'ready';
         } catch (e) {
-          console.warn('OCR init warning:', e.message);
           ocrWorker = null;
           ocrStatus = 'failed';
         }
@@ -1413,7 +1538,7 @@
       }
 
       // ============================================================
-      // 5. UNIVERSAL EXCEL / CSV PARSING (ANY COLUMN COUNT)
+      // 5. UNIVERSAL EXCEL / CSV PARSING
       // ============================================================
       function autoDetectCols(headers) {
         const norm = (h) => String(h || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097F]/g, '');
@@ -1424,7 +1549,6 @@
           }
           return null;
         };
-
         const srCol = find(['sno', 'srno', 'slno', 'क्रमांक']) || '__AUTO__';
         const actualMeterCol = find(['actualoldmeter', 'actualserial', 'actualmeter']) || '__NONE__';
         const meterCol = find(['oldmeternumber', 'oldmeterno', 'oldmeter', 'meternumber', 'meterno', 'serial'], [actualMeterCol, srCol]) || headers[1] || headers[0] || '__NONE__';
@@ -1465,8 +1589,7 @@
       }
 
       function parseCsvFallback(text) {
-        const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
-        return lines.map((l) => l.split(',').map((c) => c.replace(/^"|"$/g, '').trim()));
+        return text.split(/\r?\n/).filter((l) => l.trim() !== '').map((l) => l.split(',').map((c) => c.replace(/^"|"$/g, '').trim()));
       }
 
       function activateSheet(sheetName, resetProgress) {
@@ -1475,8 +1598,7 @@
         state.activeSheet = sheetName;
         state.headers = s.headers;
         state.rows = s.rows;
-        const det = autoDetectCols(state.headers);
-        Object.assign(state, det);
+        Object.assign(state, autoDetectCols(state.headers));
         if (resetProgress) {
           state.nextSeq = 1;
           state.currentBox = 1;
@@ -1526,15 +1648,11 @@
             sheets['CSV'] = { headers: parsed.headers, rows: parsed.rows, headerIdx: 0, previewRows: aoa.slice(0, 10), rawAoa: aoa };
             bestSheet = 'CSV';
           } else {
-            showToast('Excel लाइब्रेरी लोड नहीं हुई — कृपया इंटरनेट चेक करें या CSV चुनें');
+            showToast('Excel लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करें या CSV चुनें');
             return;
           }
 
-          if (!Object.keys(sheets).length) {
-            showToast('फाइल में कोई वैध डेटा नहीं मिला!');
-            return;
-          }
-
+          if (!Object.keys(sheets).length) { showToast('फाइल में कोई वैध डेटा नहीं मिला!'); return; }
           state.fileName = file.name;
           state.sheets = sheets;
           activateSheet(bestSheet, true);
@@ -1573,7 +1691,7 @@
       }
 
       // ============================================================
-      // 6. LOOKUP INDEX & MATCHING ENGINE (EXACT + SUFFIX + FUZZY)
+      // 6. LOOKUP INDEX & MATCHING ENGINE
       // ============================================================
       function getRowVal(row, col) {
         if (!col || col === '__NONE__') return '';
@@ -1611,14 +1729,10 @@
 
       function searchQuery(rawInput, modeOverride) {
         const q = cleanDigits(rawInput);
-        if (!q || q.length < 3) {
-          showToast('कम से कम 3–4 अंक दर्ज करें');
-          return false;
-        }
+        if (!q || q.length < 3) { showToast('कम से कम 3–4 अंक दर्ज करें'); return false; }
         const mode = modeOverride || state.searchMode;
         $('fuzzyBox').classList.add('hidden');
 
-        // 1. Exact Match
         if (mode !== 'account' && exactMeterMap.has(q)) {
           handleMatch(exactMeterMap.get(q), 'मीटर नंबर से मिला');
           return true;
@@ -1628,7 +1742,6 @@
           return true;
         }
 
-        // 2. Suffix / Substring Match (last 4-5 digits)
         const suffixMatches = [];
         for (const r of state.rows) {
           const m1 = cleanDigits(getRowVal(r, state.meterCol));
@@ -1643,33 +1756,22 @@
           if (suffixMatches.length >= 6) break;
         }
 
-        if (suffixMatches.length === 1) {
-          handleMatch(suffixMatches[0].row, suffixMatches[0].by);
-          return true;
-        }
-        if (suffixMatches.length > 1) {
-          showFuzzySuggestions(suffixMatches);
-          return false;
-        }
+        if (suffixMatches.length === 1) { handleMatch(suffixMatches[0].row, suffixMatches[0].by); return true; }
+        if (suffixMatches.length > 1) { showFuzzySuggestions(suffixMatches); return false; }
 
-        // 3. Fuzzy Match (1-2 digit OCR error tolerance)
         if (q.length >= 5) {
           const fuzzy = [];
           for (const r of state.rows) {
             const m1 = cleanDigits(getRowVal(r, state.meterCol));
             const m2 = cleanDigits(getRowVal(r, state.actualMeterCol));
-            const d1 = m1 ? levenshtein(q, m1) : 99;
-            const d2 = m2 ? levenshtein(q, m2) : 99;
-            if (Math.min(d1, d2) <= 2) fuzzy.push({ row: r, by: 'संभावित मिलान (OCR)' });
+            if (Math.min(m1 ? levenshtein(q, m1) : 99, m2 ? levenshtein(q, m2) : 99) <= 2) {
+              fuzzy.push({ row: r, by: 'संभावित मिलान (OCR)' });
+            }
             if (fuzzy.length >= 5) break;
           }
-          if (fuzzy.length) {
-            showFuzzySuggestions(fuzzy);
-            return false;
-          }
+          if (fuzzy.length) { showFuzzySuggestions(fuzzy); return false; }
         }
 
-        // 4. Unmatched Extra
         state.unmatched.unshift({ code: rawInput, time: new Date().toLocaleTimeString('hi-IN') });
         saveDB();
         renderStatsAndList();
@@ -1683,11 +1785,9 @@
         const list = $('fuzzyList');
         list.innerHTML = items.map((it) => {
           const r = it.row;
-          const m = getRowVal(r, state.meterCol);
-          const sr = getRowVal(r, state.srCol);
-          const nm = getRowVal(r, state.nameCol);
           return `<div class="fuzzy-item">
-            <div><strong>#${escapeHtml(sr)}</strong> • ${escapeHtml(m)}<div style="font-size:11px;color:#475569;">${escapeHtml(nm)}</div></div>
+            <div><strong>#${escapeHtml(getRowVal(r, state.srCol))}</strong> • <span style="color:#fde047;">${escapeHtml(getRowVal(r, state.meterCol))}</span>
+              <div style="font-size:11px;color:#94a3b8;">${escapeHtml(getRowVal(r, state.nameCol))}</div></div>
             <button class="btn btn-primary btn-sm" type="button" data-pick="${r.id}" data-by="${escapeHtml(it.by)}">चुनें ✓</button>
           </div>`;
         }).join('');
@@ -1695,10 +1795,7 @@
         list.querySelectorAll('[data-pick]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const row = state.rows.find((x) => x.id === btn.dataset.pick);
-            if (row) {
-              box.classList.add('hidden');
-              handleMatch(row, btn.dataset.by);
-            }
+            if (row) { box.classList.add('hidden'); handleMatch(row, btn.dataset.by); }
           });
         });
       }
@@ -1708,18 +1805,20 @@
       }
 
       function handleMatch(row, matchedBy) {
-        cooldownUntil = Date.now() + 2500;
+        const now = Date.now();
+        if (now - (meterCooldownMap.get(row.id) || 0) < 2500) return;
+        meterCooldownMap.set(row.id, now);
+        cooldownUntil = now + 950;
+
         if (row.status === 'done') {
           playBeep('dup');
           speakHindi(`सावधान! यह मीटर पहले ही नया नंबर ${row.newSeq} पर स्कैन हो चुका है`);
           renderResultCard(row, true);
+          showCamMatchBanner(row, true);
           return;
         }
 
-        // Auto Box Increment
-        if (state.boxLimit > 0 && getCurrentBoxCount() >= state.boxLimit) {
-          state.currentBox++;
-        }
+        if (state.boxLimit > 0 && getCurrentBoxCount() >= state.boxLimit) state.currentBox++;
 
         row.status = 'done';
         row.newSeq = state.nextSeq++;
@@ -1729,12 +1828,35 @@
         state.lastScannedId = row.id;
 
         playBeep('ok');
-        const oldSr = getRowVal(row, state.srCol);
-        speakHindi(`नया नंबर ${row.newSeq}, पुराना क्रमांक ${oldSr}`);
+        speakHindi(`नया नंबर ${row.newSeq}, पुराना क्रमांक ${getRowVal(row, state.srCol)}`);
 
         saveDB();
         renderResultCard(row, false);
+        showCamMatchBanner(row, false);
         renderStatsAndList();
+      }
+
+      function showCamMatchBanner(row, isDuplicate) {
+        if (!mediaStream) return;
+        const banner = $('camMatchBanner');
+        const m1 = getRowVal(row, state.meterCol) || '-';
+        const m2 = getRowVal(row, state.actualMeterCol);
+        const nm = getRowVal(row, state.nameCol) || '-';
+        const kno = getRowVal(row, state.knoCol) || getRowVal(row, state.acCol) || '-';
+        const actualLine = (m2 && m2 !== m1) ? ` • Actual: ${escapeHtml(m2)}` : '';
+
+        banner.className = `cam-match-banner ${isDuplicate ? 'dup' : ''}`;
+        banner.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:18px;">${isDuplicate ? '⚠️ डुप्लीकेट' : '✅ नया'} #${row.newSeq}</strong>
+            <span style="font-size:12px;font-weight:800;background:rgba(0,0,0,0.35);padding:2px 8px;border-radius:99px;">क्रमांक #${escapeHtml(getRowVal(row, state.srCol))} • Box-${row.boxNo || state.currentBox}</span>
+          </div>
+          <div style="margin-top:5px;padding:4px 8px;background:rgba(0,0,0,0.35);border-radius:8px;font-size:18px;font-weight:900;color:#fde047;">⚡ मीटर नं.: ${escapeHtml(m1)}${actualLine}</div>
+          <div style="font-size:11.5px;opacity:0.95;margin-top:4px;">👤 ${escapeHtml(nm)} • K.No: ${escapeHtml(kno)}</div>
+        `;
+        banner.classList.remove('hidden');
+        clearTimeout(camBannerTimer);
+        camBannerTimer = setTimeout(() => banner.classList.add('hidden'), 2400);
       }
 
       function renderResultCard(row, isDuplicate) {
@@ -1746,7 +1868,18 @@
         $('resOldSeq').textContent = `#${getRowVal(row, state.srCol)}`;
         $('resMatchBadge').textContent = row.matchedBy || 'मिलान हुआ';
         $('resBoxBadge').textContent = `📦 Box-${row.boxNo || state.currentBox}`;
-        $('resMeterNo').textContent = getRowVal(row, state.meterCol) || getRowVal(row, state.actualMeterCol) || '-';
+
+        const m1 = getRowVal(row, state.meterCol) || getRowVal(row, state.actualMeterCol) || '-';
+        const m2 = getRowVal(row, state.actualMeterCol);
+        $('resMeterNo').textContent = m1;
+        const actualEl = $('resActualMeterSub');
+        if (m2 && m2 !== m1) {
+          actualEl.textContent = `Actual Serial No.: ${m2}`;
+          actualEl.classList.remove('hidden');
+        } else {
+          actualEl.classList.add('hidden');
+        }
+
         $('resKno').textContent = getRowVal(row, state.knoCol) || getRowVal(row, state.acCol) || '-';
         $('resName').textContent = getRowVal(row, state.nameCol) || '-';
         card.dataset.rowId = row.id;
@@ -1757,12 +1890,142 @@
       }
 
       // ============================================================
-      // 7. CAMERA, BARCODE, GEMINI AI & PREPROCESSED OCR
+      // 7. v5.6 AUTOMATIC VISION MODE (🤖 ऑटो) + NIGHT VISION & ANTI-GLARE
+      // ============================================================
+      function updateAutoVisionPill(avgLum) {
+        const pill = $('autoVisionPill');
+        const lumTag = typeof avgLum === 'number' ? ` (L:${Math.round(avgLum)})` : '';
+        if (state.visionMode === 'auto') {
+          if (state.activeVision === 'night') {
+            pill.textContent = `🤖 ऑटो: 🌙 नाइट विज़न सक्रिय${lumTag}`;
+          } else if (state.activeVision === 'antiglare') {
+            pill.textContent = `🤖 ऑटो: 🛡️ एंटी-ग्लेयर सक्रिय${lumTag}`;
+          } else {
+            pill.textContent = `🤖 ऑटो: ☀️ नॉर्मल${lumTag}`;
+          }
+          pill.classList.remove('hidden');
+        } else {
+          pill.classList.add('hidden');
+        }
+      }
+
+      async function applyEffectiveVision(effectiveMode, avgLum) {
+        state.activeVision = effectiveMode;
+        const vid = $('camVideo');
+        vid.classList.remove('filter-night', 'filter-antiglare');
+        if (effectiveMode === 'night') vid.classList.add('filter-night');
+        if (effectiveMode === 'antiglare') vid.classList.add('filter-antiglare');
+        updateAutoVisionPill(avgLum);
+
+        if (videoTrack && typeof videoTrack.getCapabilities === 'function') {
+          try {
+            const caps = videoTrack.getCapabilities();
+            if (caps.exposureCompensation) {
+              const maxExp = caps.exposureCompensation.max || 2;
+              const minExp = caps.exposureCompensation.min || -2;
+              const val = effectiveMode === 'night'
+                ? Math.min(maxExp, 1.5)
+                : (effectiveMode === 'antiglare' ? Math.max(minExp, -0.5) : 0);
+              await videoTrack.applyConstraints({ advanced: [{ exposureCompensation: val }] });
+            }
+          } catch (e) {}
+        }
+      }
+
+      function setVisionMode(mode) {
+        state.visionMode = mode;
+        pendingAutoTarget = null;
+        pendingAutoCount = 0;
+
+        document.querySelectorAll('#visionHud .vision-chip').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.vision === mode);
+        });
+
+        if (mode === 'auto') {
+          updateAutoVisionPill();
+          showToast('🤖 ऑटो विज़न मोड चालू — रोशनी के हिसाब से खुद सेट होगा');
+        } else {
+          applyEffectiveVision(mode);
+          showToast(
+            mode === 'night'
+              ? '🌙 नाइट विज़न (लॉक)'
+              : (mode === 'antiglare' ? '🛡️ एंटी-ग्लेयर (लॉक)' : '☀️ नॉर्मल मोड (लॉक)')
+          );
+        }
+      }
+
+      // Real-time 450ms light & glare analyzer for 🤖 ऑटो mode with 2-reading hysteresis
+      function runAutoVisionSample() {
+        if (state.visionMode !== 'auto' || !mediaStream || camPaused) return;
+        const vid = $('camVideo');
+        if (vid.readyState < 2 || !vid.videoWidth) return;
+
+        const lc = $('lightCanvas');
+        const lctx = lc.getContext('2d', { willReadFrequently: true });
+        const sw = vid.videoWidth;
+        const sh = vid.videoHeight;
+        // Sample center 60% scan region
+        const cw = Math.floor(sw * 0.6);
+        const ch = Math.floor(sh * 0.5);
+        const sx = Math.floor((sw - cw) / 2);
+        const sy = Math.floor((sh - ch) / 2);
+
+        lctx.drawImage(vid, sx, sy, cw, ch, 0, 0, 64, 48);
+        const data = lctx.getImageData(0, 0, 64, 48).data;
+
+        let lumSum = 0;
+        let glarePixels = 0;
+        const totalPixels = 64 * 48;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          lumSum += lum;
+          if (lum > 235) glarePixels++;
+        }
+
+        const avgLuminance = lumSum / totalPixels;
+        const glareRatio = glarePixels / totalPixels;
+
+        let desired = 'normal';
+        if (avgLuminance < 75) {
+          desired = 'night';
+        } else if (glareRatio > 0.14 || (avgLuminance > 175 && glareRatio > 0.08)) {
+          desired = 'antiglare';
+        }
+
+        if (desired === state.activeVision) {
+          pendingAutoTarget = null;
+          pendingAutoCount = 0;
+          updateAutoVisionPill(avgLuminance);
+          return;
+        }
+
+        // Hysteresis: require 2 consecutive readings before switching
+        if (pendingAutoTarget === desired) {
+          pendingAutoCount++;
+          if (pendingAutoCount >= 2) {
+            pendingAutoTarget = null;
+            pendingAutoCount = 0;
+            applyEffectiveVision(desired, avgLuminance);
+          }
+        } else {
+          pendingAutoTarget = desired;
+          pendingAutoCount = 1;
+        }
+      }
+
+      // ============================================================
+      // 8. ULTRA-FAST CAMERA, BARCODE, GEMINI AI & OCR PIPELINE
       // ============================================================
       async function startCamera() {
         try {
           mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            video: {
+              facingMode: { ideal: 'environment' },
+              width: { ideal: 1280 },
+              height: { ideal: 720 },
+              focusMode: { ideal: 'continuous' }
+            },
             audio: false,
           });
           const vid = $('camVideo');
@@ -1770,17 +2033,35 @@
           await vid.play();
           videoTrack = mediaStream.getVideoTracks()[0];
 
+          if (videoTrack && typeof videoTrack.getCapabilities === 'function') {
+            try {
+              const caps = videoTrack.getCapabilities();
+              if (caps.focusMode && caps.focusMode.includes('continuous')) {
+                await videoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+              }
+            } catch (e) {}
+          }
+
           vid.classList.remove('hidden');
           $('camPlaceholder').classList.add('hidden');
-          $('camStatusChip').classList.remove('hidden');
+          $('camTopHud').classList.remove('hidden');
+          $('visionHud').classList.remove('hidden');
           $('btnStartCam').textContent = '⏹️ कैमरा बंद करें';
           $('btnPauseCam').classList.remove('hidden');
           $('btnTorch').classList.remove('hidden');
           $('zoomRow').classList.toggle('hidden', state.camMode !== 'focus');
           $('focusOverlay').classList.toggle('hidden', state.camMode !== 'focus');
 
+          if (state.visionMode !== 'auto') {
+            await applyEffectiveVision(state.visionMode);
+          } else {
+            updateAutoVisionPill();
+          }
+
           camPaused = false;
           $('btnPauseCam').textContent = '⏸️ रोकें';
+          lastMotionFrame = null;
+          stableSince = Date.now();
           startScanLoop();
         } catch (e) {
           showToast('कैमरा अनुमति नहीं मिली — कृपया ब्राउज़र सेटिंग चेक करें');
@@ -1788,8 +2069,12 @@
       }
 
       function stopCamera() {
-        clearInterval(scanLoopTimer);
-        scanLoopTimer = null;
+        clearInterval(barcodeLoopTimer);
+        clearInterval(motionLoopTimer);
+        clearInterval(autoVisionTimer);
+        barcodeLoopTimer = null;
+        motionLoopTimer = null;
+        autoVisionTimer = null;
         if (mediaStream) {
           mediaStream.getTracks().forEach((t) => t.stop());
           mediaStream = null;
@@ -1798,7 +2083,9 @@
         torchOn = false;
         $('camVideo').classList.add('hidden');
         $('camPlaceholder').classList.remove('hidden');
-        $('camStatusChip').classList.add('hidden');
+        $('camTopHud').classList.add('hidden');
+        $('camMatchBanner').classList.add('hidden');
+        $('visionHud').classList.add('hidden');
         $('focusOverlay').classList.add('hidden');
         $('btnStartCam').textContent = '📷 कैमरा चालू करें';
         $('btnPauseCam').classList.add('hidden');
@@ -1806,104 +2093,166 @@
         $('zoomRow').classList.add('hidden');
       }
 
+      function computeMotionDelta(vid) {
+        const mc = $('motionCanvas');
+        const mctx = mc.getContext('2d', { willReadFrequently: true });
+        mctx.drawImage(vid, 0, 0, 64, 48);
+        const data = mctx.getImageData(0, 0, 64, 48).data;
+        if (!lastMotionFrame) {
+          lastMotionFrame = new Uint8ClampedArray(data);
+          return 99;
+        }
+        let diff = 0;
+        for (let i = 0; i < data.length; i += 16) diff += Math.abs(data[i] - lastMotionFrame[i]);
+        lastMotionFrame.set(data);
+        return diff / (data.length / 16);
+      }
+
       function startScanLoop() {
-        clearInterval(scanLoopTimer);
-        scanLoopTimer = setInterval(async () => {
+        clearInterval(barcodeLoopTimer);
+        clearInterval(motionLoopTimer);
+        clearInterval(autoVisionTimer);
+
+        // 1. 450ms Real-Time Auto-Vision Light & Glare Analyzer
+        autoVisionTimer = setInterval(runAutoVisionSample, 450);
+
+        // 2. 100ms Ultra-Fast Barcode Loop (Native BarcodeDetector + ZXing Fallback)
+        let tick = 0;
+        barcodeLoopTimer = setInterval(async () => {
+          if (!mediaStream || camPaused || barcodeBusy || Date.now() < cooldownUntil) return;
+          const vid = $('camVideo');
+          if (vid.readyState < 2) return;
+
+          barcodeBusy = true;
+          tick++;
+          try {
+            let rawCode = '';
+            if (barcodeDetector) {
+              const target = (tick % 2 === 1 && state.activeVision === 'normal')
+                ? vid
+                : preprocessToCanvas(vid, state.camMode === 'focus', true);
+              const codes = await barcodeDetector.detect(target);
+              if (codes && codes.length) {
+                for (const c of codes) {
+                  const cleaned = cleanDigits(c.rawValue);
+                  if (cleaned.length >= 5 && !NOISE_NUMBERS.has(cleaned)) {
+                    rawCode = cleaned;
+                    if (exactMeterMap.has(cleaned)) break;
+                  }
+                }
+              }
+            } else if (zxingReader && tick % 3 === 0) {
+              const cvs = preprocessToCanvas(vid, state.camMode === 'focus', true);
+              try {
+                const res = zxingReader.decodeFromCanvas ? zxingReader.decodeFromCanvas(cvs) : null;
+                if (res && res.getText) rawCode = cleanDigits(res.getText());
+              } catch (e) {}
+            }
+
+            if (rawCode && rawCode.length >= 5) {
+              $('camStatusChip').textContent = `⚡ बारकोड लॉक: ${rawCode}`;
+              searchQuery(rawCode, 'meter');
+            }
+          } catch (e) {
+          } finally {
+            barcodeBusy = false;
+          }
+        }, 100);
+
+        // 3. 400ms Motion-Stability Check + 850ms Auto OCR/AI Trigger (Both Modes)
+        motionLoopTimer = setInterval(async () => {
           if (!mediaStream || camPaused || scanBusy || Date.now() < cooldownUntil) return;
           const vid = $('camVideo');
           if (vid.readyState < 2) return;
 
-          // Layer 1: Fast Native BarcodeDetector (0.2s)
-          if (barcodeDetector) {
-            try {
-              const codes = await barcodeDetector.detect(vid);
-              if (codes && codes.length) {
-                const raw = cleanDigits(codes[0].rawValue);
-                if (raw.length >= 5) {
-                  $('camStatusChip').textContent = `✅ बारकोड: ${raw}`;
-                  searchQuery(raw, 'meter');
-                  return;
-                }
-              }
-            } catch (e) {}
-          }
+          const delta = computeMotionDelta(vid);
+          const now = Date.now();
+          if (delta > 16) { stableSince = now; return; }
 
-          // Layer 2: Hands-Free Auto Gemini AI (every 3.5s if key set)
-          if (state.camMode === 'handsfree' && state.geminiKey && Date.now() - lastAiAutoAt > 3500) {
-            lastAiAutoAt = Date.now();
+          if (now - stableSince >= 400 && now - lastAiAutoAt >= 850) {
+            lastAiAutoAt = now;
             await captureAndScan(true);
           }
-        }, 250);
+        }, 400);
       }
 
       function extractBestMeterToken(text) {
         const tokens = (String(text || '').match(/\d{5,12}/g) || []).filter((t) => !NOISE_NUMBERS.has(t));
         if (!tokens.length) return '';
-        // Prefer exact match in loaded Excel list first!
         for (const t of tokens) {
           if (exactMeterMap.has(t) || exactAccMap.has(t)) return t;
         }
-        // Otherwise pick longest plausible serial number (6-9 digits)
         tokens.sort((a, b) => b.length - a.length);
         return tokens[0];
       }
 
-      function preprocessToCanvas(sourceEl, isCrop) {
+      function preprocessToCanvas(sourceEl, isCrop, forBarcode) {
         const canvas = $('procCanvas');
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
         const sw = sourceEl.videoWidth || sourceEl.naturalWidth || 640;
         const sh = sourceEl.videoHeight || sourceEl.naturalHeight || 480;
 
         let sx = 0, sy = 0, cw = sw, ch = sh;
         if (isCrop) {
-          cw = Math.floor(sw * 0.82);
-          ch = Math.floor(sh * 0.24);
+          cw = Math.floor(sw * 0.84);
+          ch = Math.floor(sh * 0.28);
           sx = Math.floor((sw - cw) / 2);
           sy = Math.floor((sh - ch) / 2);
         }
 
-        const targetW = Math.min(640, cw);
-        const targetH = Math.max(80, Math.floor((targetW / cw) * ch));
+        const targetW = Math.min(forBarcode ? 720 : 640, cw);
+        const targetH = Math.max(90, Math.floor((targetW / cw) * ch));
         canvas.width = targetW;
         canvas.height = targetH;
         ctx.drawImage(sourceEl, sx, sy, cw, ch, 0, 0, targetW, targetH);
 
-        // Grayscale + Auto-Invert (for dark blue Genus meters) + Contrast Stretch
         const img = ctx.getImageData(0, 0, targetW, targetH);
         const d = img.data;
-        let sumLum = 0;
+        const mode = state.activeVision;
+
+        let minL = 255, maxL = 0, sumL = 0;
         const lum = new Uint8Array(targetW * targetH);
         for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-          const v = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0;
+          let v = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0;
+          if (mode === 'night') {
+            // Gamma brightness boost for dark meters without flash
+            v = Math.min(255, Math.pow(v / 255, 0.48) * 255) | 0;
+          } else if (mode === 'antiglare') {
+            // Highlight compression to cut glass/plastic glare
+            if (v > 205) v = (205 - (v - 205) * 0.7) | 0;
+          }
           lum[p] = v;
-          sumLum += v;
+          if (v < minL) minL = v;
+          if (v > maxL) maxL = v;
+          sumL += v;
         }
-        const avg = sumLum / lum.length;
-        const invert = avg < 105; // Dark blue/black background detected
+
+        const avg = sumL / lum.length;
+        const span = Math.max(25, maxL - minL);
+        const invert = !forBarcode && mode === 'normal' && avg < 95;
 
         for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-          let v = invert ? 255 - lum[p] : lum[p];
-          v = v > avg ? Math.min(255, v * 1.25) : Math.max(0, v * 0.65);
+          let v = ((lum[p] - minL) * 255) / span;
+          if (invert) v = 255 - v;
+          if (mode === 'night' || mode === 'antiglare') {
+            v = v > 128 ? Math.min(255, v * 1.2) : Math.max(0, v * 0.76);
+          }
           d[i] = d[i + 1] = d[i + 2] = v;
         }
         ctx.putImageData(img, 0, 0);
         return canvas;
       }
 
+      // Dynamic Gemini Model Discovery (No 404, AQ. & AIzaSy Compatible)
       async function discoverGeminiModels(cleanKey) {
         const listUrl = 'https://generativelanguage.googleapis.com/v1beta/models';
         let data = null;
 
-        // Attempt 1: Header-based auth
         try {
-          const res = await fetch(listUrl, {
-            method: 'GET',
-            headers: { 'x-goog-api-key': cleanKey }
-          });
+          const res = await fetch(listUrl, { method: 'GET', headers: { 'x-goog-api-key': cleanKey } });
           if (res.ok) data = await res.json();
         } catch (e) {}
 
-        // Attempt 2: Query param fallback
         if (!data) {
           try {
             const res2 = await fetch(`${listUrl}?key=${encodeURIComponent(cleanKey)}`, { method: 'GET' });
@@ -1918,9 +2267,8 @@
           .map((m) => String(m.name || '').replace(/^models\//, ''))
           .filter((name) => name && !name.includes('gemini-2.0-flash'));
 
-        const preferredOrder = ['gemini-3.8-flash', 'gemini-3.0-flash', 'gemini-2.5-flash', 'gemini-flash-latest'];
         const ranked = [];
-        for (const p of preferredOrder) {
+        for (const p of GEMINI_PRIORITY_MODELS) {
           if (validNames.includes(p)) ranked.push(p);
         }
         for (const n of validNames) {
@@ -1931,23 +2279,16 @@
 
       async function fetchGeminiAPI(apiKey, payload, preferredModel, forceDiscover) {
         const cleanKey = String(apiKey || '').trim();
-        if (!cleanKey) {
-          return { ok: false, status: 0, message: 'API Key खाली है' };
-        }
+        if (!cleanKey) return { ok: false, status: 0, message: 'API Key खाली है' };
 
         const modelsToTry = [];
         if (forceDiscover) {
           const discovered = await discoverGeminiModels(cleanKey);
-          for (const d of discovered) {
-            if (!modelsToTry.includes(d)) modelsToTry.push(d);
-          }
+          for (const d of discovered) if (!modelsToTry.includes(d)) modelsToTry.push(d);
         } else if (preferredModel && !preferredModel.includes('gemini-2.0-flash')) {
           modelsToTry.push(preferredModel);
         }
-
-        for (const m of GEMINI_MODELS) {
-          if (!modelsToTry.includes(m)) modelsToTry.push(m);
-        }
+        for (const m of GEMINI_PRIORITY_MODELS) if (!modelsToTry.includes(m)) modelsToTry.push(m);
 
         let lastStatus = 0;
         let lastError = 'कनेक्शन नहीं हो सका';
@@ -1955,14 +2296,10 @@
         for (const model of modelsToTry) {
           const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
-          // Attempt 1: Header-based auth (recommended for new AQ. & AIzaSy keys)
           try {
             const res = await fetch(baseUrl, {
               method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-goog-api-key': cleanKey
-              },
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey },
               body: JSON.stringify(payload)
             });
             if (res.ok) {
@@ -1972,17 +2309,11 @@
               return { ok: true, model, json };
             }
             lastStatus = res.status;
-            try {
-              const errJson = await res.json();
-              lastError = errJson?.error?.message || `HTTP ${res.status}`;
-            } catch (e) {
-              lastError = `HTTP ${res.status}`;
-            }
+            try { lastError = (await res.json())?.error?.message || `HTTP ${res.status}`; } catch (e) { lastError = `HTTP ${res.status}`; }
           } catch (e) {
-            lastError = e.message || 'नेटवर्क / CORS त्रुटि';
+            lastError = e.message || 'नेटवर्क त्रुटि';
           }
 
-          // Attempt 2: Query parameter fallback if header attempt failed
           try {
             const res2 = await fetch(`${baseUrl}?key=${encodeURIComponent(cleanKey)}`, {
               method: 'POST',
@@ -1996,17 +2327,11 @@
               return { ok: true, model, json: json2 };
             }
             lastStatus = res2.status;
-            try {
-              const errJson2 = await res2.json();
-              lastError = errJson2?.error?.message || `HTTP ${res2.status}`;
-            } catch (e) {
-              lastError = `HTTP ${res2.status}`;
-            }
+            try { lastError = (await res2.json())?.error?.message || `HTTP ${res2.status}`; } catch (e) { lastError = `HTTP ${res2.status}`; }
           } catch (e2) {
             lastError = e2.message || 'नेटवर्क त्रुटि';
           }
         }
-
         return { ok: false, status: lastStatus, message: lastError };
       }
 
@@ -2015,12 +2340,12 @@
         const body = {
           contents: [{
             parts: [
-              { text: 'Extract ONLY the electricity meter printed Serial Number (S.No. / Sr.No., typically 6 to 10 digits). Ignore 240V, 5-30A, 6400, 3200, IS:13779, MM/YY dates, and LCD kWh readings. Reply with digits ONLY. If none found, reply NONE.' },
+              { text: 'Extract ONLY the electricity meter printed Serial Number (S.No. / Sr.No., typically 6 to 10 digits). Ignore 240V, 5-30A, 6400, 3200 imp/kWh, IS:13779, MM/YY dates like 08/26, and LCD kWh readings. Reply with digits ONLY. If none found, reply NONE.' },
               { inline_data: { mime_type: 'image/jpeg', data: base64 } }
             ]
           }]
         };
-        const result = await fetchGeminiAPI(state.geminiKey, body, state.geminiModel);
+        const result = await fetchGeminiAPI(state.geminiKey, body, state.geminiModel, false);
         if (!result.ok) throw new Error(`Gemini Error (${result.status}): ${result.message}`);
         return result.json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
       }
@@ -2028,25 +2353,23 @@
       async function scanSourceElement(sourceEl, isAutoBg) {
         if (scanBusy) return;
         scanBusy = true;
-        $('camStatusChip').textContent = '⏳ स्कैन हो रहा है...';
+        $('camStatusChip').textContent = state.activeVision === 'night'
+          ? '🌙 नाइट विज़न स्कैन...'
+          : (state.activeVision === 'antiglare' ? '🛡️ एंटी-ग्लेयर स्कैन...' : '⏳ ऑटो-स्कैन...');
 
         try {
-          const useCrop = state.camMode === 'focus';
-          const canvas = preprocessToCanvas(sourceEl, useCrop);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const canvas = preprocessToCanvas(sourceEl, state.camMode === 'focus', false);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
           let detected = '';
 
-          // Try Gemini AI first if API key is configured
           if (state.geminiKey) {
             try {
-              const rawAi = await callGeminiVision(dataUrl);
-              detected = extractBestMeterToken(rawAi);
+              detected = extractBestMeterToken(await callGeminiVision(dataUrl));
             } catch (e) {
               console.warn('Gemini fallback to OCR:', e.message);
             }
           }
 
-          // Fallback to Local Tesseract OCR
           if (!detected && ocrStatus === 'ready' && ocrWorker) {
             const { data } = await ocrWorker.recognize(canvas);
             detected = extractBestMeterToken(data.text);
@@ -2062,14 +2385,13 @@
             $('camStatusChip').textContent = `✅ मिला: ${detected}`;
             searchQuery(detected, 'both');
           } else if (!isAutoBg) {
-            showToast('नंबर साफ़ नहीं पढ़ा गया — ऊपर बॉक्स में सुधारकर खोजें');
+            showToast('नंबर साफ़ नहीं पढ़ा गया — कैमरा थोड़ा पास लाएँ');
           }
         } catch (err) {
-          console.error(err);
           if (!isAutoBg) showToast('स्कैन करने में त्रुटि आई');
         } finally {
           scanBusy = false;
-          if (mediaStream && !camPaused) $('camStatusChip').textContent = '⚡ स्कैनर चालू';
+          if (mediaStream && !camPaused) $('camStatusChip').textContent = '⚡ अल्ट्रा-फास्ट स्कैनर';
         }
       }
 
@@ -2083,37 +2405,14 @@
       }
 
       // ============================================================
-      // 8. EXPORTS (DISCOM EXCEL, DISCOM CSV, OFFICE 3-SHEET, WHATSAPP)
+      // 9. EXPORTS (4-SHEET OFFICE REPORT, DISCOM EXCEL/CSV, WHATSAPP)
       // ============================================================
       function getScannedSorted() {
         return state.rows.filter((r) => r.status === 'done').sort((a, b) => (a.newSeq || 0) - (b.newSeq || 0));
       }
 
-      function buildDiscomRows() {
-        const scanned = getScannedSorted();
-        const writeBox = $('chkBoxInRemark').checked;
-        return scanned.map((r, idx) => {
-          const out = {};
-          for (const h of state.headers) {
-            let val = r.data[h] ?? '';
-            if (h === state.srCol) val = String(idx + 1);
-            if (writeBox && h === state.remarkCol) {
-              val = val ? `${val} | Box-${r.boxNo || 1}` : `Box-${r.boxNo || 1}`;
-            }
-            out[h] = String(val);
-          }
-          return out;
-        });
-      }
-
-      function exportDiscomXlsx() {
-        const rows = buildDiscomRows();
-        if (!rows.length) { showToast('अभी कोई मीटर स्कैन नहीं हुआ है!'); return; }
-        if (typeof window.XLSX === 'undefined') { exportDiscomCsv(); return; }
-
-        const ws = window.XLSX.utils.json_to_sheet(rows, { header: state.headers });
-        // Wide columns + force string cells so MS Excel never shows ### or 2.9E+07
-        ws['!cols'] = state.headers.map((h) => ({ wch: Math.max(14, h.length + 4) }));
+      function forceStringSheet(ws, headers) {
+        ws['!cols'] = headers.map((h) => ({ wch: Math.max(14, String(h).length + 4) }));
         const range = window.XLSX.utils.decode_range(ws['!ref']);
         for (let R = range.s.r + 1; R <= range.e.r; R++) {
           for (let C = range.s.c; C <= range.e.c; C++) {
@@ -2124,6 +2423,29 @@
             }
           }
         }
+      }
+
+      function buildDiscomRows() {
+        const scanned = getScannedSorted();
+        const writeBox = $('chkBoxInRemark').checked;
+        return scanned.map((r, idx) => {
+          const out = {};
+          for (const h of state.headers) {
+            let val = r.data[h] ?? '';
+            if (h === state.srCol) val = String(idx + 1);
+            if (writeBox && h === state.remarkCol) val = val ? `${val} | Box-${r.boxNo || 1}` : `Box-${r.boxNo || 1}`;
+            out[h] = String(val);
+          }
+          return out;
+        });
+      }
+
+      function exportDiscomXlsx() {
+        const rows = buildDiscomRows();
+        if (!rows.length) { showToast('अभी कोई मीटर स्कैन नहीं हुआ है!'); return; }
+        if (typeof window.XLSX === 'undefined') { exportDiscomCsv(); return; }
+        const ws = window.XLSX.utils.json_to_sheet(rows, { header: state.headers });
+        forceStringSheet(ws, state.headers);
         const wb = window.XLSX.utils.book_new();
         window.XLSX.utils.book_append_sheet(wb, ws, 'DISCOM_Sorted');
         window.XLSX.writeFile(wb, `DISCOM_Sorted_${rows.length}_Meters.xlsx`);
@@ -2148,39 +2470,58 @@
         if (typeof window.XLSX === 'undefined') { showToast('Excel लाइब्रेरी लोड नहीं हुई'); return; }
         const wb = window.XLSX.utils.book_new();
 
-        const scanned = getScannedSorted().map((r) => ({
-          'New S.no': r.newSeq,
-          'Old S.no': getRowVal(r, state.srCol),
-          'Old Meter No.': getRowVal(r, state.meterCol),
-          'Actual Meter No.': getRowVal(r, state.actualMeterCol),
-          'K.No.': getRowVal(r, state.knoCol),
-          'Consumer Name': getRowVal(r, state.nameCol),
-          'Box No.': `Box-${r.boxNo || 1}`,
-          'Condition': r.condition || 'OK',
-          'Match Type': r.matchedBy || '',
-          'Scan Time': r.scanTime || '',
-        }));
+        const scannedList = getScannedSorted();
+        const scannedHeaders = [...state.headers, 'New S.no', 'Box No', 'Matched Meter No', 'Condition', 'Scan Time', 'Status'];
+        const scannedRows = scannedList.map((r) => {
+          const out = {};
+          for (const h of state.headers) out[h] = String(r.data[h] ?? '');
+          out['New S.no'] = String(r.newSeq || '');
+          out['Box No'] = `Box-${r.boxNo || 1}`;
+          out['Matched Meter No'] = getRowVal(r, state.meterCol) || getRowVal(r, state.actualMeterCol);
+          out['Condition'] = r.condition || 'OK';
+          out['Scan Time'] = r.scanTime || '';
+          out['Status'] = 'Scanned';
+          return out;
+        });
 
-        const pending = state.rows.filter((r) => r.status !== 'done').map((r) => ({
-          'Old S.no': getRowVal(r, state.srCol),
-          'Old Meter No.': getRowVal(r, state.meterCol),
-          'K.No.': getRowVal(r, state.knoCol),
-          'Consumer Name': getRowVal(r, state.nameCol),
-        }));
+        const pendingRows = state.rows.filter((r) => r.status !== 'done').map((r) => {
+          const out = {};
+          for (const h of state.headers) out[h] = String(r.data[h] ?? '');
+          return out;
+        });
 
-        const extra = state.unmatched.map((u, i) => ({ 'S.no': i + 1, 'Scanned Value': u.code, 'Time': u.time }));
-
-        const boxCounts = {};
-        for (const r of getScannedSorted()) {
-          const bName = `Box-${r.boxNo || 1}`;
-          boxCounts[bName] = (boxCounts[bName] || 0) + 1;
+        const boxMap = {};
+        for (const r of scannedList) {
+          const b = `Box-${r.boxNo || 1}`;
+          if (!boxMap[b]) boxMap[b] = { count: 0, start: r.scanTime || '-', end: r.scanTime || '-' };
+          boxMap[b].count++;
+          if (r.scanTime) boxMap[b].end = r.scanTime;
         }
-        const boxSummary = Object.keys(boxCounts).map((b) => ({ 'Box No.': b, 'Total Meters': boxCounts[b] }));
+        const boxSummary = Object.keys(boxMap).map((b) => ({
+          'Box No': b,
+          'Meter Count': String(boxMap[b].count),
+          'Start Time': boxMap[b].start,
+          'End Time': boxMap[b].end,
+          'Status': state.boxLimit > 0 && boxMap[b].count >= state.boxLimit ? 'Full' : 'Open'
+        }));
 
-        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(scanned.length ? scanned : [{ Info: 'No scanned meters' }]), 'Scanned_Details');
-        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(pending.length ? pending : [{ Info: 'All meters done!' }]), 'Pending_Meters');
-        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(boxSummary.length ? boxSummary : [{ Info: 'No boxes yet' }]), 'Box_Summary');
-        window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.json_to_sheet(extra.length ? extra : [{ Info: 'No extra meters' }]), 'Unmatched_Extra');
+        const extraRows = state.unmatched.map((u, i) => ({
+          'S.no': String(i + 1),
+          'Scanned Meter No': String(u.code),
+          'Time': u.time
+        }));
+
+        const ws1 = window.XLSX.utils.json_to_sheet(scannedRows.length ? scannedRows : [{ Info: 'No scanned meters' }], scannedRows.length ? { header: scannedHeaders } : undefined);
+        if (scannedRows.length) forceStringSheet(ws1, scannedHeaders);
+        const ws2 = window.XLSX.utils.json_to_sheet(pendingRows.length ? pendingRows : [{ Info: 'All meters done!' }], pendingRows.length ? { header: state.headers } : undefined);
+        if (pendingRows.length) forceStringSheet(ws2, state.headers);
+        const ws3 = window.XLSX.utils.json_to_sheet(boxSummary.length ? boxSummary : [{ Info: 'No boxes yet' }]);
+        const ws4 = window.XLSX.utils.json_to_sheet(extraRows.length ? extraRows : [{ Info: 'No extra meters' }]);
+
+        window.XLSX.utils.book_append_sheet(wb, ws1, 'Scanned_Details');
+        window.XLSX.utils.book_append_sheet(wb, ws2, 'Pending_Meters');
+        window.XLSX.utils.book_append_sheet(wb, ws3, 'Box_Summary');
+        window.XLSX.utils.book_append_sheet(wb, ws4, 'Unmatched_Extra');
         window.XLSX.writeFile(wb, `Office_Report_${state.rows.length}_Meters.xlsx`);
         showToast('✅ ऑफिस रिपोर्ट (4 शीट) डाउनलोड हो गई!');
       }
@@ -2188,8 +2529,7 @@
       function shareWhatsApp() {
         const total = state.rows.length;
         const done = state.rows.filter((r) => r.status === 'done').length;
-        const pending = total - done;
-        const msg = `⚡ *ओल्ड मीटर DISCOM रिपोर्ट*\n📄 फाइल: ${state.fileName}\n📊 कुल मीटर: ${total}\n✅ स्कैन (Done): ${done}\n⏳ बाकी (Pending): ${pending}\n❌ एक्स्ट्रा: ${state.unmatched.length}\n📦 वर्तमान कार्टन: Box-${state.currentBox}`;
+        const msg = `⚡ *ओल्ड मीटर DISCOM रिपोर्ट*\n📄 फाइल: ${state.fileName}\n📊 कुल मीटर: ${total}\n✅ स्कैन हुए: ${done}\n⏳ बाकी: ${total - done}\n❌ एक्स्ट्रा: ${state.unmatched.length}\n📦 वर्तमान बॉक्स: Box-${state.currentBox}`;
         const ta = document.createElement('textarea');
         ta.value = msg;
         document.body.appendChild(ta);
@@ -2201,7 +2541,7 @@
       }
 
       // ============================================================
-      // 9. UI RENDERING & PAGINATION (100 / PAGE)
+      // 10. UI RENDERING & PAGINATION
       // ============================================================
       function renderAll() {
         const hasData = state.rows.length > 0;
@@ -2211,7 +2551,7 @@
         $('datasetBadge').className = hasData ? 'badge badge-emerald' : 'badge badge-gray';
 
         const vBtn = $('btnToggleVoice');
-        vBtn.textContent = state.voiceOn ? '🔊 आवाज़ ऑन' : '🔇 आवाज़ ऑफ';
+        vBtn.textContent = state.voiceOn ? '🔊 आवाज़ ऑन' : '🔇 आवाज़ बंद';
         vBtn.classList.toggle('voice-off', !state.voiceOn);
 
         $('selectBoxMode').value = String(state.boxLimit);
@@ -2259,9 +2599,7 @@
           return hay.includes(q);
         });
 
-        if (state.listFilter === 'done') {
-          filtered.sort((a, b) => (b.newSeq || 0) - (a.newSeq || 0));
-        }
+        if (state.listFilter === 'done') filtered.sort((a, b) => (b.newSeq || 0) - (a.newSeq || 0));
 
         const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
         if (state.currentPage > totalPages) state.currentPage = totalPages;
@@ -2274,11 +2612,9 @@
         const sel = $('selectPageRange');
         sel.innerHTML = '';
         for (let p = 1; p <= totalPages; p++) {
-          const s = (p - 1) * PAGE_SIZE + 1;
-          const e = Math.min(p * PAGE_SIZE, filtered.length);
           const opt = document.createElement('option');
           opt.value = p;
-          opt.textContent = `${s}–${e}`;
+          opt.textContent = `${(p - 1) * PAGE_SIZE + 1}–${Math.min(p * PAGE_SIZE, filtered.length)}`;
           if (p === state.currentPage) opt.selected = true;
           sel.appendChild(opt);
         }
@@ -2295,13 +2631,12 @@
           const mNo = getRowVal(r, state.meterCol) || getRowVal(r, state.actualMeterCol) || '-';
           const kno = getRowVal(r, state.knoCol) || getRowVal(r, state.acCol);
           const name = getRowVal(r, state.nameCol);
-          const oldSr = getRowVal(r, state.srCol);
           return `<div class="meter-row ${isDone ? 'done' : ''}">
             <div class="meter-row-info">
               <div class="meter-row-title">
                 ${isDone ? `<span class="badge badge-emerald">नया #${r.newSeq}</span>` : ''}
-                <span class="badge badge-gray">पुराना #${escapeHtml(oldSr)}</span>
-                <span>${escapeHtml(mNo)}</span>
+                <span class="badge badge-gray">क्रमांक #${escapeHtml(getRowVal(r, state.srCol))}</span>
+                <span style="color:#fde047;">${escapeHtml(mNo)}</span>
               </div>
               <div class="meter-row-sub">
                 ${name ? escapeHtml(name) + ' • ' : ''}${kno ? 'K.No: ' + escapeHtml(kno) : ''}
@@ -2317,7 +2652,7 @@
       }
 
       // ============================================================
-      // 10. MODALS (EDIT ROW, COLUMN SETTINGS, AI SETTINGS)
+      // 11. MODALS & EVENT LISTENERS
       // ============================================================
       function openEditModal(rowId) {
         const r = state.rows.find((x) => x.id === rowId);
@@ -2352,20 +2687,11 @@
         fill('selRemarkCol', true, false, selMap.remarkCol);
       }
 
-      // ============================================================
-      // 11. EVENT LISTENERS
-      // ============================================================
-      $('fileInput').addEventListener('change', (e) => {
-        if (e.target.files[0]) handleFileUpload(e.target.files[0]);
-        e.target.value = '';
-      });
+      $('fileInput').addEventListener('change', (e) => { if (e.target.files[0]) handleFileUpload(e.target.files[0]); e.target.value = ''; });
       $('btnLoadDemo').addEventListener('click', loadDemoData);
       $('btnResetData').addEventListener('click', () => {
         stopCamera();
-        state.rows = [];
-        state.headers = [];
-        state.unmatched = [];
-        state.fileName = '';
+        state.rows = []; state.headers = []; state.unmatched = []; state.fileName = '';
         saveDB();
         $('resultCard').classList.add('hidden');
         renderAll();
@@ -2379,56 +2705,36 @@
       });
 
       $('engineStatusPill').addEventListener('click', () => {
-        if (ocrStatus === 'failed') {
-          showToast('लोकल OCR दोबारा लोड हो रहा है...');
-          initOcrWorker();
-        } else {
-          $('geminiKeyInput').value = state.geminiKey;
-          $('aiTestMsg').textContent = '';
-          $('aiModal').classList.remove('hidden');
-        }
+        if (ocrStatus === 'failed') { showToast('लोकल OCR दोबारा लोड हो रहा है...'); initOcrWorker(); }
+        else { $('geminiKeyInput').value = state.geminiKey; $('aiTestMsg').textContent = ''; $('aiModal').classList.remove('hidden'); }
       });
 
-      // Box Tracker
-      $('selectBoxMode').addEventListener('change', (e) => {
-        state.boxLimit = Number(e.target.value) || 0;
-        saveDB();
-        renderStatsAndList();
-      });
-      $('btnNewBox').addEventListener('click', () => {
-        state.currentBox++;
-        saveDB();
-        renderStatsAndList();
-        showToast(`📦 नया कार्टन Box-${state.currentBox} चालू`);
-      });
+      $('selectBoxMode').addEventListener('change', (e) => { state.boxLimit = Number(e.target.value) || 0; saveDB(); renderStatsAndList(); });
+      $('btnNewBox').addEventListener('click', () => { state.currentBox++; saveDB(); renderStatsAndList(); showToast(`📦 नया बॉक्स Box-${state.currentBox} चालू`); });
 
-      // Camera Mode Tabs
       $('tabHandsFree').addEventListener('click', () => {
         state.camMode = 'handsfree';
-        $('tabHandsFree').classList.add('active');
-        $('tabFocus').classList.remove('active');
-        $('camWrap').classList.add('handsfree');
-        $('focusOverlay').classList.add('hidden');
-        $('zoomRow').classList.add('hidden');
+        $('tabHandsFree').classList.add('active'); $('tabFocus').classList.remove('active');
+        $('camWrap').classList.add('handsfree'); $('focusOverlay').classList.add('hidden'); $('zoomRow').classList.add('hidden');
       });
       $('tabFocus').addEventListener('click', () => {
         state.camMode = 'focus';
-        $('tabFocus').classList.add('active');
-        $('tabHandsFree').classList.remove('active');
+        $('tabFocus').classList.add('active'); $('tabHandsFree').classList.remove('active');
         $('camWrap').classList.remove('handsfree');
-        if (mediaStream) {
-          $('focusOverlay').classList.remove('hidden');
-          $('zoomRow').classList.remove('hidden');
-        }
+        if (mediaStream) { $('focusOverlay').classList.remove('hidden'); $('zoomRow').classList.remove('hidden'); }
       });
 
       $('btnStartCam').addEventListener('click', () => mediaStream ? stopCamera() : startCamera());
       $('btnPauseCam').addEventListener('click', () => {
         camPaused = !camPaused;
         $('btnPauseCam').textContent = camPaused ? '▶️ चालू करें' : '⏸️ रोकें';
-        $('camStatusChip').textContent = camPaused ? '⏸️ रुका हुआ' : '⚡ स्कैनर चालू';
+        $('camStatusChip').textContent = camPaused ? '⏸️ रुका हुआ' : '⚡ अल्ट्रा-फास्ट स्कैनर';
       });
       $('btnScanNow').addEventListener('click', () => captureAndScan(false));
+
+      document.querySelectorAll('#visionHud .vision-chip').forEach((btn) => {
+        btn.addEventListener('click', () => setVisionMode(btn.dataset.vision));
+      });
 
       $('btnTorch').addEventListener('click', async () => {
         if (!videoTrack) return;
@@ -2442,9 +2748,7 @@
       $('zoomSlider').addEventListener('input', async (e) => {
         const z = Number(e.target.value);
         $('zoomVal').textContent = `${z.toFixed(1)}x`;
-        if (videoTrack) {
-          try { await videoTrack.applyConstraints({ advanced: [{ zoom: z }] }); } catch (err) {}
-        }
+        if (videoTrack) { try { await videoTrack.applyConstraints({ advanced: [{ zoom: z }] }); } catch (err) {} }
       });
 
       $('galleryInput').addEventListener('change', (e) => {
@@ -2459,36 +2763,26 @@
       $('btnCloseOcrPreview').addEventListener('click', () => $('ocrPreviewBox').classList.add('hidden'));
       $('btnSearchOcrText').addEventListener('click', () => searchQuery($('ocrDetectedInput').value, 'both'));
 
-      // Backup Search & Voice
       document.querySelectorAll('.search-mode-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.searchMode = btn.dataset.mode;
           document.querySelectorAll('.search-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
         });
       });
-      $('btnManualSearch').addEventListener('click', () => {
-        if (searchQuery($('manualInput').value)) $('manualInput').value = '';
-      });
-      $('manualInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') $('btnManualSearch').click();
-      });
+      $('btnManualSearch').addEventListener('click', () => { if (searchQuery($('manualInput').value)) $('manualInput').value = ''; });
+      $('manualInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnManualSearch').click(); });
 
       $('btnVoiceSearch').addEventListener('click', () => {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) { showToast('इस ब्राउज़र में वॉइस सर्च उपलब्ध नहीं है'); return; }
         const rec = new SR();
         rec.lang = 'hi-IN';
-        rec.onresult = (ev) => {
-          const text = ev.results[0][0].transcript;
-          $('manualInput').value = cleanDigits(text);
-          searchQuery($('manualInput').value);
-        };
+        rec.onresult = (ev) => { $('manualInput').value = cleanDigits(ev.results[0][0].transcript); searchQuery($('manualInput').value); };
         rec.onerror = () => showToast('आवाज़ साफ़ नहीं सुनाई दी');
         rec.start();
         showToast('🎤 नंबर बोलिए...');
       });
 
-      // Result Card Actions
       document.querySelectorAll('#resCondRow .cond-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const r = state.rows.find((x) => x.id === $('resultCard').dataset.rowId);
@@ -2501,14 +2795,10 @@
       });
 
       $('btnEditResult').addEventListener('click', () => openEditModal($('resultCard').dataset.rowId));
-
       $('btnUndoLast').addEventListener('click', () => {
         const r = state.rows.find((x) => x.id === state.lastScannedId);
         if (!r || r.status !== 'done') { showToast('हटाने के लिए कोई पिछला स्कैन नहीं है'); return; }
-        r.status = 'pending';
-        r.newSeq = null;
-        r.boxNo = null;
-        r.scanTime = null;
+        r.status = 'pending'; r.newSeq = null; r.boxNo = null; r.scanTime = null;
         state.nextSeq = state.rows.reduce((m, x) => Math.max(m, x.newSeq || 0), 0) + 1;
         state.lastScannedId = null;
         $('resultCard').classList.add('hidden');
@@ -2517,26 +2807,19 @@
         showToast('↩️ पिछला स्कैन हटा दिया गया');
       });
 
-      // Exports
+      $('btnExportOfficeXlsx').addEventListener('click', exportOfficeXlsx);
       $('btnExportDiscomXlsx').addEventListener('click', exportDiscomXlsx);
       $('btnExportDiscomCsv').addEventListener('click', exportDiscomCsv);
-      $('btnExportOfficeXlsx').addEventListener('click', exportOfficeXlsx);
       $('btnShareWhatsApp').addEventListener('click', shareWhatsApp);
 
-      // List Filters & Pagination
       document.querySelectorAll('.list-filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.listFilter = btn.dataset.filter;
-          state.currentPage = 1;
+          state.listFilter = btn.dataset.filter; state.currentPage = 1;
           document.querySelectorAll('.list-filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
           renderStatsAndList();
         });
       });
-      $('listSearchInput').addEventListener('input', (e) => {
-        state.listSearch = e.target.value;
-        state.currentPage = 1;
-        renderStatsAndList();
-      });
+      $('listSearchInput').addEventListener('input', (e) => { state.listSearch = e.target.value; state.currentPage = 1; renderStatsAndList(); });
       $('btnPrevPage').addEventListener('click', () => { if (state.currentPage > 1) { state.currentPage--; renderStatsAndList(); } });
       $('btnNextPage').addEventListener('click', () => { state.currentPage++; renderStatsAndList(); });
       $('selectPageRange').addEventListener('change', (e) => { state.currentPage = Number(e.target.value) || 1; renderStatsAndList(); });
@@ -2552,13 +2835,10 @@
             r.status = 'pending'; r.newSeq = null; r.boxNo = null;
             state.nextSeq = state.rows.reduce((m, x) => Math.max(m, x.newSeq || 0), 0) + 1;
             saveDB(); renderStatsAndList();
-          } else {
-            handleMatch(r, 'मैन्युअल मार्क');
-          }
+          } else { handleMatch(r, 'मैन्युअल मार्क'); }
         }
       });
 
-      // Edit Modal Save
       $('btnSaveEdit').addEventListener('click', () => {
         const r = state.rows.find((x) => x.id === editingRowId);
         if (!r) return;
@@ -2571,14 +2851,12 @@
         if (state.nameCol !== '__NONE__') r.data[state.nameCol] = $('edName').value.trim();
         if (state.remarkCol !== '__NONE__') r.data[state.remarkCol] = $('edRemark').value.trim();
         state.nextSeq = state.rows.reduce((m, x) => Math.max(m, x.newSeq || 0), 0) + 1;
-        rebuildIndex();
-        saveDB();
+        rebuildIndex(); saveDB();
         $('editModal').classList.add('hidden');
         renderStatsAndList();
         showToast('✅ बदलाव सेव हो गए!');
       });
 
-      // Column Settings Modal
       $('btnOpenCols').addEventListener('click', () => {
         if (!state.headers.length) { showToast('पहले कोई Excel/CSV फाइल लोड करें'); return; }
         const names = Object.keys(state.sheets);
@@ -2600,9 +2878,7 @@
 
       $('btnSaveCols').addEventListener('click', () => {
         const targetSheet = $('selSheet').value;
-        if (targetSheet && targetSheet !== state.activeSheet && state.sheets[targetSheet]) {
-          activateSheet(targetSheet, false);
-        }
+        if (targetSheet && targetSheet !== state.activeSheet && state.sheets[targetSheet]) activateSheet(targetSheet, false);
         const cur = state.sheets[state.activeSheet];
         const hIdx = Number($('selHeaderRow').value) || 0;
         if (cur && cur.rawAoa && hIdx !== (cur.headerIdx || 0)) {
@@ -2617,14 +2893,12 @@
         state.acCol = $('selAcCol').value;
         state.nameCol = $('selNameCol').value;
         state.remarkCol = $('selRemarkCol').value;
-        rebuildIndex();
-        saveDB();
+        rebuildIndex(); saveDB();
         $('colModal').classList.add('hidden');
         renderAll();
         showToast('✅ कॉलम सेटिंग्स सेव हो गईं!');
       });
 
-      // AI Settings Modal
       $('btnOpenAi').addEventListener('click', () => {
         $('geminiKeyInput').value = state.geminiKey;
         $('aiTestMsg').textContent = '';
@@ -2633,24 +2907,16 @@
 
       $('btnTestAi').addEventListener('click', async () => {
         const key = $('geminiKeyInput').value.trim();
-        if (!key) {
-          $('aiTestMsg').style.color = '#d97706';
-          $('aiTestMsg').textContent = '⚠️ पहले API Key पेस्ट करें';
-          return;
-        }
-        $('aiTestMsg').style.color = '#2563eb';
+        if (!key) { $('aiTestMsg').style.color = '#fbbf24'; $('aiTestMsg').textContent = '⚠️ पहले API Key पेस्ट करें'; return; }
+        $('aiTestMsg').style.color = '#60a5fa';
         $('aiTestMsg').textContent = '⏳ लाइव उपलब्ध Gemini मॉडल खोजे जा रहे हैं...';
-        const result = await fetchGeminiAPI(key, {
-          contents: [{ parts: [{ text: 'OK' }] }]
-        }, '', true);
-
+        const result = await fetchGeminiAPI(key, { contents: [{ parts: [{ text: 'OK' }] }] }, '', true);
         if (result.ok) {
-          $('aiTestMsg').style.color = '#059669';
+          $('aiTestMsg').style.color = '#34d399';
           $('aiTestMsg').textContent = `✅ AI कनेक्ट हो गया (${result.model})`;
         } else {
-          $('aiTestMsg').style.color = '#dc2626';
-          const statusTxt = result.status ? `HTTP ${result.status}` : 'नेटवर्क एरर';
-          $('aiTestMsg').textContent = `❌ कनेक्शन विफल (${statusTxt}): ${result.message}`;
+          $('aiTestMsg').style.color = '#f87171';
+          $('aiTestMsg').textContent = `❌ कनेक्शन विफल (${result.status ? 'HTTP ' + result.status : 'नेटवर्क एरर'}): ${result.message}`;
         }
       });
 
@@ -2664,7 +2930,7 @@
 
       $('btnClearAi').addEventListener('click', () => {
         state.geminiKey = '';
-        state.geminiModel = 'gemini-3.8-flash';
+        state.geminiModel = 'gemini-flash-latest';
         localStorage.removeItem('oms_gemini_key');
         localStorage.removeItem('oms_gemini_model');
         $('geminiKeyInput').value = '';
@@ -2673,7 +2939,6 @@
         showToast('🗑️ AI Key हटा दी गई');
       });
 
-      // Close Modals
       document.querySelectorAll('[data-close]').forEach((b) => {
         b.addEventListener('click', () => $(b.dataset.close).classList.add('hidden'));
       });
